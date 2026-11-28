@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read It! 200 (Book 1) - 英语课文原声领读小助手</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap"
+        rel="stylesheet">
+    <!-- PWA & Mobile Web App Meta -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1E6091">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css?v=20261128_02">
+    <!-- Offline QR Code Library -->
+    <script src="libs/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="header-left">
+                <h1>📘 Read It! 200 · Book 1</h1>
+                <span class="sub-badge">课本原声领读 · 逐句跟读 · 单词点读</span>
+            </div>
+            <nav>
+                <button id="nav-learn" class="active">📖 课文与单词</button>
+                <button id="nav-custom">✍️ 随练与朗读</button>
+                <button id="nav-quiz">📝 单词测验</button>
+                <button id="nav-fullscreen" class="btn-fullscreen-toggle" title="全屏浏览">⛶ 全屏</button>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Dynamic Content rendered by app.js -->
+        </main>
+
+        <!-- Hidden reusable audio elements for official textbook MP3s -->
+        <audio id="native-audio-player" preload="auto" crossorigin="anonymous"></audio>
+        <audio id="word-audio-player" preload="none" crossorigin="anonymous"></audio>
+
+        <!-- Word Phonics & Meaning Modal -->
+        <div id="word-modal" class="modal hidden">
+            <div class="modal-content modal-content-word">
+                <span class="close-btn" id="close-word-modal">&times;</span>
+                <div class="word-modal-header">
+                    <div class="word-title-group">
+                        <div id="modal-word-text" class="large-en-word">recognize</div>
+                        <div class="word-meta-row">
+                            <span id="modal-word-pos" class="pos-badge">v.</span>
+                            <span id="modal-word-ipa" class="ipa-text">/ˈrek.əɡ.naɪz/</span>
+                            <span id="modal-word-kw-badge" class="kw-badge hidden">🔑 本课核心词</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="word-syllable-box">
+                    <span class="syllable-label">🔤 音节拆读：</span>
+                    <span id="modal-word-syllables" class="syllable-val">rec · og · nize</span>
+                </div>
+
+                <div class="word-meaning-box" id="modal-word-meaning-box" title="点击听中文释义">
+                    <div class="meaning-header-row">
+                        <span class="meaning-label">🇨🇳 中文释义</span>
+                        <button type="button" id="btn-word-zh-audio" class="btn-speak-zh-mini" title="朗读中文意思">🔊 听中文</button>
+                    </div>
+                    <div id="modal-word-zh" class="meaning-zh">认出；识别</div>
+                    <div id="modal-word-extra" class="meaning-extra"></div>
+                </div>
+
+                <div id="modal-word-example-box" class="word-example-box hidden">
+                    <div class="example-label">📖 课本例句（点击可朗读）：</div>
+                    <div id="modal-word-example" class="example-en"></div>
+                </div>
+
+                <div class="word-modal-actions">
+                    <button id="btn-word-audio" class="action-btn audio-btn-primary">🔊 原声发音</button>
+                    <button id="btn-word-slow" class="action-btn audio-btn-slow">🐢 慢速跟读</button>
+                    <button id="btn-word-spell" class="action-btn audio-btn-spell">🔤 拼读字母</button>
+                    <button id="btn-word-focus" class="action-btn audio-btn-focus">⭐ 加入重点词</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Lesson Text Modal -->
+        <div id="edit-text-modal" class="modal hidden">
+            <div class="modal-content" style="max-width: 640px; padding: 1.6rem;">
+                <span class="close-btn" id="close-edit-modal">&times;</span>
+                <h3 style="font-family:'ZCOOL KuaiLe'; color:var(--primary); margin-bottom:0.5rem; font-size:1.4rem;">✏️ 校对/修改本课课文</h3>
+                <p style="font-size:0.88rem; color:var(--gray); margin-bottom:0.8rem;">
+                    如果发现印刷版本有细微差异，可直接修改下方文本（每行一段）。注：自定义文本后将自动切换为 AI 美式英语语音逐句领读。
+                </p>
+                <textarea id="edit-text-input" style="width:100%; min-height:240px; padding:0.8rem; border-radius:10px; border:2px solid #CFD8DC; font-size:1.05rem; line-height:1.6; outline:none; font-family:'Nunito', sans-serif;"></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; flex-wrap:wrap; gap:0.6rem;">
+                    <button id="btn-reset-text" class="action-btn-small">🔄 恢复课本原文（含原声对齐）</button>
+                    <div style="display:flex; gap:0.6rem;">
+                        <button id="btn-cancel-edit" class="action-btn-small">取消</button>
+                        <button id="btn-save-text" class="action-btn-small" style="background:var(--secondary); color:#FFF; border:none; font-weight:700; padding:0.5rem 1.3rem;">💾 保存并应用</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Sync Modal -->
+        <div id="sync-modal" class="modal hidden">
+            <div class="modal-content" style="max-width: 480px; text-align: center; padding: 1.8rem; border-radius:24px;">
+                <span class="close-btn" id="close-sync-modal">&times;</span>
+                <h3 style="font-family:'ZCOOL KuaiLe'; color:var(--primary); font-size:1.5rem; margin-bottom:0.3rem;">📲 扫码同步重点词库</h3>
+                <p style="font-size:0.9rem; color:var(--gray); margin-bottom:0.8rem;">
+                    用孩子平板或手机的相机扫一扫，即可直接打开本课并同步已标记的今日重点生词！
+                </p>
+                <div id="sync-qrcode-container" style="display:flex; justify-content:center; align-items:center; min-height:220px; margin:0.8rem auto; background:#FFF; padding:10px; border-radius:16px; width:220px; height:220px; border:1px solid #ECEFF1; box-shadow:0 4px 16px rgba(0,0,0,0.06);"></div>
+                <div id="sync-summary-badge" style="font-size:0.88rem; color:#1E6091; background:#E3F2FD; padding:0.4rem 0.9rem; border-radius:20px; margin:0.6rem auto; display:inline-block; font-weight:600;"></div>
+                <div style="display:flex; justify-content:center; gap:0.8rem; margin-top:1rem; flex-wrap:wrap;">
+                    <button id="btn-copy-sync-link" class="action-btn" style="background:var(--secondary); color:#FFF; font-size:0.95rem; padding:0.55rem 1.3rem;">📋 复制同步链接</button>
+                    <button id="btn-close-sync" class="action-btn-small" style="padding:0.55rem 1.3rem;">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cloze 4-Choice Quiz Modal (For clicking masked [ ? ] blank) -->
+        <div id="cloze-quiz-modal" class="modal hidden">
+            <div class="modal-content" style="max-width: 440px; text-align: center; padding: 1.6rem; border-radius: 22px;">
+                <span class="close-btn" id="close-cloze-quiz">&times;</span>
+                <div style="font-size: 0.92rem; color: var(--gray); margin-bottom: 0.3rem;">🧩 选出句子中正确的英语单词</div>
+                <div id="cloze-quiz-hint" class="cloze-hint-zh">提示释义</div>
+                <button id="btn-cloze-listen" class="action-btn-small" style="margin:0.5rem auto 0.9rem auto; background:#E3F2FD; color:#1E6091; border-color:#90CAF9; font-weight:700;">🔊 听单词发音提示</button>
+                <div id="cloze-quiz-options" class="cloze-quiz-options"></div>
+                <button id="btn-cloze-reveal" class="action-btn-small" style="width: 100%; padding: 0.55rem; background: #ECEFF1; color: var(--dark); border-radius:20px; font-weight:600; margin-top:0.6rem;">👁️ 直接揭晓答案并朗读</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Logic -->
+    <script src="data.js?v=20261128_02"></script>
+    <script src="app.js?v=20261128_02"></script>
+</body>
+
+</html>

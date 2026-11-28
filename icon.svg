@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6091"/>
+      <stop offset="100%" stop-color="#2A9D8F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#F4A261"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <rect x="70" y="70" width="372" height="372" rx="48" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="256" y="235" font-family="'Segoe UI', 'Arial Black', sans-serif" font-weight="900" font-size="112" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">READ</text>
+  <text x="180" y="348" font-family="'Segoe UI', 'Arial Black', sans-serif" font-weight="900" font-size="112" fill="#FFFFFF" text-anchor="middle">IT!</text>
+  <rect x="255" y="268" width="166" height="92" rx="22" fill="url(#gold)"/>
+  <text x="338" y="335" font-family="'Segoe UI', 'Arial Black', sans-serif" font-weight="900" font-size="66" fill="#183A5A" text-anchor="middle">200</text>
+  <circle cx="408" cy="112" r="34" fill="#FF6B6B"/>
+  <text x="408" y="126" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="40" fill="#FFFFFF" text-anchor="middle">1</text>
+</svg>

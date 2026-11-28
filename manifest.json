@@ -1,0 +1,18 @@
+{
+  "name": "Read It! 200 (Book 1) 英语领读小助手",
+  "short_name": "Read It! 200",
+  "description": "NE Build & Grow Read It! 200 Book 1 英语课文原声领读、逐句跟读与单词点读小助手",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EEF7FC",
+  "theme_color": "#1E6091",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
