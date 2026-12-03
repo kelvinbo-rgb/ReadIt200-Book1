@@ -827,7 +827,10 @@ function renderLessonList() {
                 <div>
                     <div class="lesson-card-top">
                         <div>
-                            <div class="lesson-title-en">${lesson.title}</div>
+                            <div class="lesson-card-title-row">
+                                <div class="lesson-title-en">${lesson.title}</div>
+                                <button type="button" class="card-title-speak-btn" title="朗读英语标题">🔊</button>
+                            </div>
                             <div class="lesson-title-zh">${lesson.titleZh}</div>
                         </div>
                         <span class="lesson-enter-tag">点读进入 ➜</span>
@@ -843,6 +846,11 @@ function renderLessonList() {
                     <div class="preview-words">${kwChips}</div>
                 </div>
             `;
+            card.querySelector('.card-title-speak-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                stopPlayback();
+                speakEnglish(lesson.title, playbackState.speed);
+            });
             card.addEventListener('click', () => renderLessonView(index));
             grid.appendChild(card);
         });
@@ -1106,8 +1114,14 @@ function renderLessonView(lessonIndex) {
         <!-- Reading Passage Container -->
         <div class="article-container">
             <div class="article-title-block">
-                <h2>${lesson.title}</h2>
-                <div class="article-title-zh">${lesson.titleZh}</div>
+                <div class="article-title-row">
+                    <h2 id="article-title-en" class="article-title-clickable" title="点击朗读英语标题">${lesson.title}</h2>
+                    <button type="button" class="btn-title-speak-en" id="btn-speak-title-en" title="朗读英语标题">🔊 读标题</button>
+                </div>
+                <div class="article-title-zh-row">
+                    <span class="article-title-zh" id="article-title-zh" title="点击朗读中文标题">${lesson.titleZh}</span>
+                    <button type="button" class="btn-title-speak-zh" id="btn-speak-title-zh" title="朗读中文标题">🔊 听中文</button>
+                </div>
                 <div class="article-meta-line">
                     <span class="skill-pill">🎯 Reading Skill: ${lesson.skill} (${lesson.skillZh})</span>
                     <span class="page-pill">课本第 ${lesson.page} 页</span>
@@ -1208,6 +1222,18 @@ function renderLessonView(lessonIndex) {
     };
 
     // Player Controls
+    const speakTitleEn = () => {
+        stopPlayback();
+        speakEnglish(lesson.title, playbackState.speed);
+    };
+    const speakTitleZh = () => {
+        speakChinese(lesson.titleZh, 0.88);
+    };
+    document.getElementById('article-title-en').onclick = speakTitleEn;
+    document.getElementById('btn-speak-title-en').onclick = speakTitleEn;
+    document.getElementById('article-title-zh').onclick = speakTitleZh;
+    document.getElementById('btn-speak-title-zh').onclick = speakTitleZh;
+
     document.getElementById('btn-start-lead').onclick = () => startLeadReading('echo');
     document.getElementById('btn-start-continuous').onclick = () => startLeadReading('continuous');
     document.getElementById('btn-stop-reading').onclick = stopPlayback;

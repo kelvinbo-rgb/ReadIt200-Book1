@@ -941,6 +941,44 @@ main {
     border-bottom: 2px dashed #D5ECF8;
 }
 
+.lesson-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.card-title-speak-btn {
+    border: 1px solid #B8D9EE;
+    background: #EBF5FC;
+    color: var(--primary);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.card-title-speak-btn:hover {
+    background: var(--primary);
+    color: #FFF;
+    border-color: var(--primary);
+    transform: scale(1.1);
+}
+
+.article-title-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
 .article-title-block h2 {
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
@@ -949,11 +987,67 @@ main {
     letter-spacing: 0.3px;
 }
 
+.article-title-clickable {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.article-title-clickable:hover {
+    color: #154360;
+}
+
+.btn-title-speak-en {
+    background: linear-gradient(135deg, #1E6091 0%, #2A9D8F 100%);
+    color: #FFF;
+    border: none;
+    border-radius: 50px;
+    padding: 0.36rem 0.92rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans SC', sans-serif;
+    box-shadow: 0 3px 8px rgba(30, 96, 145, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-title-speak-en:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(30, 96, 145, 0.38);
+}
+
+.article-title-zh-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.45rem;
+    flex-wrap: wrap;
+}
+
 .article-title-zh {
-    font-size: 1rem;
+    font-size: 1.05rem;
     color: var(--gray);
-    margin-top: 0.3rem;
-    font-weight: 600;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-title-speak-zh {
+    border: 1px solid #FFCC80;
+    background: #FFF3E0;
+    color: #D96B00;
+    border-radius: 20px;
+    padding: 0.18rem 0.68rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans SC', sans-serif;
+    transition: all 0.15s ease;
+}
+
+.btn-title-speak-zh:hover {
+    background: #FF922B;
+    color: #FFF;
+    border-color: #FF922B;
 }
 
 .article-meta-line {
