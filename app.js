@@ -147,7 +147,7 @@ if (navFullscreen) {
 
     const updateFs = () => {
         const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        navFullscreen.innerHTML = isFull ? '🗗 退出全屏' : '⛶ 全屏';
+        navFullscreen.innerHTML = isFull ? '🗗 Exit' : '⛶ Fullscreen';
         navFullscreen.classList.toggle('in-fullscreen', isFull);
     };
     document.addEventListener('fullscreenchange', updateFs);
@@ -337,7 +337,7 @@ function checkUrlSync() {
             if (Array.isArray(data.tw)) saveTodayFocusWords(idx, data.tw);
             const cleanUrl = window.location.origin + window.location.pathname;
             window.history.replaceState({}, document.title, cleanUrl);
-            alert(`🎉 同步成功！\n\n已导入 ${lessonData[idx].title} 的重点生词（⭐ 今日 ${data.tw?.length || 0} 个 / 全部 ${data.w?.length || 0} 个）。现在可以开始跟读啦！`);
+            alert(`🎉 Synced!\n\nImported focus words for ${lessonData[idx].title} (⭐ Today: ${data.tw?.length || 0} / Total: ${data.w?.length || 0}). Ready to read!`);
             currentLessonIndex = idx;
             renderLessonView(idx);
             return true;
@@ -380,11 +380,11 @@ function stopPlayback() {
     const zhReadBtn = document.getElementById('btn-read-all-zh');
     if (zhReadBtn) zhReadBtn.classList.remove('active');
     if (playbackState.useOfficialAudio) {
-        setAudioStatusNote('🎙️ 原声就绪 · 点击任意句子立即领读', false);
+        setAudioStatusNote('🎙️ Official Audio Ready · Tap any sentence', false);
     } else if (document.getElementById('audio-status-note')) {
         const isCustom = !!getCustomLessonText(currentLessonIndex);
         setAudioStatusNote(
-            isCustom ? '✏️ 已使用自定义文本（AI语音领读）' : '🤖 AI 美式英语就绪 · 点击任意句子领读',
+            isCustom ? '✏️ Custom text (AI Voice)' : '🤖 AI US English Ready · Tap any sentence',
             isCustom
         );
     }
@@ -398,7 +398,7 @@ function clearZhHighlight() {
 
 function speakChinese(text, rate = 0.88, onEnd = null, tokenOverride = null) {
     if (!('speechSynthesis' in window)) {
-        alert('您的浏览器暂不支持语音朗读功能，建议使用 Edge、Chrome 或 Safari。');
+        alert('Your browser does not support speech synthesis. Try Edge, Chrome, or Safari.');
         if (onEnd) onEnd();
         return;
     }
@@ -461,7 +461,7 @@ function startChineseStoryReading() {
     const toggleBtn = document.getElementById('btn-toggle-zh');
     if (toggleBtn) {
         toggleBtn.classList.add('active');
-        toggleBtn.innerHTML = '<span>🇨🇳 隐藏整篇译文</span>';
+        toggleBtn.innerHTML = '<span>🇨🇳 Hide All CN</span>';
     }
     document.querySelectorAll('.sentence-zh-inline').forEach(el => el.classList.remove('hidden'));
     document.querySelectorAll('.sent-trans-toggle').forEach(el => el.classList.add('open'));
@@ -473,7 +473,7 @@ function startChineseStoryReading() {
     const sentences = playbackState.sentences;
     let idx = 0;
 
-    setAudioStatusNote('🎧 正在朗读整篇中文意思', false);
+    setAudioStatusNote('🎧 Reading Chinese meaning...', false);
 
     const nextZh = () => {
         if (myToken !== playToken) return;
@@ -482,7 +482,7 @@ function startChineseStoryReading() {
             clearHighlight();
             clearZhHighlight();
             if (zhReadBtn) zhReadBtn.classList.remove('active');
-            setAudioStatusNote('🎙️ 原声就绪 · 点击任意句子立即领读', false);
+            setAudioStatusNote('🎙️ Official Audio Ready · Tap any sentence', false);
             return;
         }
         const curIdx = idx++;
@@ -559,12 +559,12 @@ function playSentenceNativeAudio(mp3Url, startSec, endSec, rate, onEnd, fallback
         if (myToken !== playToken) return;
         clearNativeMonitors();
         try { nativeAudio.pause(); } catch (e) {}
-        setAudioStatusNote(`🤖 ${reason}，已自动切换 AI 英语语音`, true);
+        setAudioStatusNote(`🤖 ${reason} · Switched to AI Voice`, true);
         speakEnglish(fallbackText, rate, onEnd, myToken);
     };
 
     if (!mp3Url || startSec === null || endSec === null || endSec <= startSec) {
-        fallbackToTTS('当前为自定义文本');
+        fallbackToTTS('Custom text active');
         return;
     }
 
@@ -580,18 +580,18 @@ function playSentenceNativeAudio(mp3Url, startSec, endSec, rate, onEnd, fallback
             nativeAudio.playbackRate = rate;
             nativeAudio.currentTime = startSec;
         } catch (e) {
-            fallbackToTTS('音频定位暂不可用');
+            fallbackToTTS('Audio seek unavailable');
             return;
         }
 
         const playPromise = nativeAudio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {
-                fallbackToTTS('浏览器拦截了音频播放');
+                fallbackToTTS('Audio blocked by browser');
             });
         }
 
-        setAudioStatusNote('🎙️ 正在播放课本官方原声', false);
+        setAudioStatusNote('🎙️ Playing official textbook audio', false);
 
         const tick = () => {
             if (myToken !== playToken) return;
@@ -609,13 +609,13 @@ function playSentenceNativeAudio(mp3Url, startSec, endSec, rate, onEnd, fallback
     // Timeout safety if offline / CDN unreachable
     nativeLoadFallbackTimer = setTimeout(() => {
         if (!started && myToken === playToken) {
-            fallbackToTTS('离线或网络较慢');
+            fallbackToTTS('Offline or slow network');
         }
     }, 4500);
 
     const onError = () => {
         nativeAudio.removeEventListener('error', onError);
-        fallbackToTTS('离线或原声加载失败');
+        fallbackToTTS('Audio unavailable offline');
     };
     nativeAudio.addEventListener('error', onError, { once: true });
 
@@ -759,7 +759,7 @@ function lookupWordInfo(rawWord, unitIndex = currentLessonIndex) {
         ipa: '',
         syllables: heuristicSyllables(noPoss || rawWord),
         pos: '',
-        zh: '（点击“原声发音”或“拼读字母”跟读）',
+        zh: '(Tap Listen or Spell to practice)',
         example: '',
         mp3: '',
         isKeyWord: false,
@@ -771,7 +771,7 @@ function lookupWordInfo(rawWord, unitIndex = currentLessonIndex) {
 function renderLessonList() {
     const themeMap = new Map();
     lessonData.forEach((lesson, index) => {
-        const key = `${lesson.theme} · ${lesson.themeZh.split('·')[1]?.trim() || lesson.themeZh}`;
+        const key = lesson.theme;
         if (!themeMap.has(key)) themeMap.set(key, []);
         themeMap.get(key).push({ lesson, index });
     });
@@ -785,8 +785,8 @@ function renderLessonList() {
     mainContent.innerHTML = `
         <div class="catalogue-top">
             <div>
-                <h2 class="catalogue-title">📚 Read It! 200 · Book 1 全册 16 课</h2>
-                <div class="catalogue-sub">✨ NE Build & Grow 官方原声逐句对齐 · 点击任意句子即可领读跟读</div>
+                <h2 class="catalogue-title">📚 Read It! 200 · Book 1 (16 Units)</h2>
+                <div class="catalogue-sub">✨ Official NE Build & Grow Audio · Synced sentence-by-sentence lead reading</div>
             </div>
             <div class="book-meta-badges">
                 <span class="meta-pill">Lexile 660L–780L</span>
@@ -795,7 +795,7 @@ function renderLessonList() {
             </div>
         </div>
         <div class="unit-nav-bar">
-            <span class="unit-nav-label">📑 主题直达：</span>
+            <span class="unit-nav-label">📑 Themes:</span>
             ${pillsHtml}
         </div>
         <div id="lesson-catalogue-container"></div>
@@ -829,11 +829,11 @@ function renderLessonList() {
                         <div>
                             <div class="lesson-card-title-row">
                                 <div class="lesson-title-en">${lesson.title}</div>
-                                <button type="button" class="card-title-speak-btn" title="朗读英语标题">🔊</button>
+                                <button type="button" class="card-title-speak-btn" title="Read English title">🔊</button>
                             </div>
                             <div class="lesson-title-zh">${lesson.titleZh}</div>
                         </div>
-                        <span class="lesson-enter-tag">点读进入 ➜</span>
+                        <span class="lesson-enter-tag">Tap to Open ➜</span>
                     </div>
                     <div class="lesson-skill-row" style="margin-top:0.55rem; margin-bottom:0.55rem;">
                         <span class="skill-pill">🎯 ${lesson.skill} · ${lesson.skillZh}</span>
@@ -842,7 +842,7 @@ function renderLessonList() {
                     <div class="lesson-preview-snippet">${firstTwo}</div>
                 </div>
                 <div>
-                    <div style="font-size:0.78rem; color:var(--gray); margin-bottom:0.35rem; font-weight:700;">🔑 Key Words (${lesson.keywords.length})：</div>
+                    <div style="font-size:0.78rem; color:var(--gray); margin-bottom:0.35rem; font-weight:700;">🔑 Key Words (${lesson.keywords.length}):</div>
                     <div class="preview-words">${kwChips}</div>
                 </div>
             `;
@@ -878,10 +878,10 @@ function renderFocusWordsBank(lessonIndex) {
     if (allWords.length === 0) {
         container.innerHTML = `
             <span style="font-size:0.86rem; color:#78909C;">
-                暂无重点词。点击【✏️ 圈选生词】在课文中点选单词，或
+                No focus words yet. Tap [✏️ Mark Words] and tap words in the story, or
             </span>
             <button id="btn-quick-import-kw" class="action-btn-small" style="padding:0.25rem 0.7rem; font-size:0.83rem; background:#E0F5F2; color:#166A60; border-color:#80CBC4; font-weight:700;">
-                ⚡ 一键导入本课 8 个核心词
+                ⚡ Import 8 Key Words
             </button>
         `;
         const importBtn = document.getElementById('btn-quick-import-kw');
@@ -898,10 +898,10 @@ function renderFocusWordsBank(lessonIndex) {
     bar.className = 'focus-chips-action-bar';
     bar.innerHTML = `
         <div style="font-size:0.8rem; color:#546E7A; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-            <span>💡 点 <b>⭐/☆</b> 切换今日/往日；点单词直接听发音并查释义：</span>
+            <span>💡 Tap <b>⭐/☆</b> to toggle Today/Earlier; tap a word for sound & meaning:</span>
             <div style="display:flex; gap:0.4rem;">
-                <button id="btn-clear-today-focus" class="chip-mini-action-btn">🧹 清空今日标记</button>
-                <button id="btn-all-today-focus" class="chip-mini-action-btn">⭐ 全部设为今日</button>
+                <button id="btn-clear-today-focus" class="chip-mini-action-btn">🧹 Clear Today</button>
+                <button id="btn-all-today-focus" class="chip-mini-action-btn">⭐ Mark All Today</button>
             </div>
         </div>
     `;
@@ -924,9 +924,9 @@ function renderFocusWordsBank(lessonIndex) {
         const chip = document.createElement('span');
         chip.className = `focus-word-chip ${isToday ? 'is-today-chip' : 'is-prev-chip'}`;
         chip.innerHTML = `
-            <span class="chip-today-toggle-btn" title="${isToday ? '转为往日生词' : '设为今日重点'}">${isToday ? '⭐' : '☆'}</span>
+            <span class="chip-today-toggle-btn" title="${isToday ? 'Move to Earlier' : 'Mark for Today'}">${isToday ? '⭐' : '☆'}</span>
             <span>${word}</span>
-            <span class="chip-del-btn" title="移出词库">&times;</span>
+            <span class="chip-del-btn" title="Remove word">&times;</span>
         `;
         chip.addEventListener('click', (e) => {
             if (e.target.classList.contains('chip-del-btn')) {
@@ -963,81 +963,81 @@ function renderLessonView(lessonIndex) {
         preloadUnitAudio(lesson.passageMp3);
     }
 
-    const prevUnitBtn = lessonIndex > 0 ? `<button class="action-btn-small" id="btn-prev-unit">◀ 上一课</button>` : '';
-    const nextUnitBtn = lessonIndex < lessonData.length - 1 ? `<button class="action-btn-small" id="btn-next-unit">下一课 ▶</button>` : '';
+    const prevUnitBtn = lessonIndex > 0 ? `<button class="action-btn-small" id="btn-prev-unit">◀ Prev Unit</button>` : '';
+    const nextUnitBtn = lessonIndex < lessonData.length - 1 ? `<button class="action-btn-small" id="btn-next-unit">Next Unit ▶</button>` : '';
 
     mainContent.innerHTML = `
         <div class="lesson-detail-header">
             <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                <button class="back-btn" id="back-list">⬅ 返回目录</button>
+                <button class="back-btn" id="back-list">⬅ All Units</button>
                 ${prevUnitBtn}
                 ${nextUnitBtn}
             </div>
             <div class="header-extra-actions">
-                ${lesson.youtube ? `<a class="btn-link-pill" href="${lesson.youtube}" target="_blank" rel="noopener">🎬 热身视频</a>` : ''}
-                ${lesson.keywordsTrackMp3 ? `<button class="action-btn-small" id="btn-toggle-kw-audio" style="background:#E3F2FD; color:#1E6091; border-color:#90CAF9; font-weight:700;">🎧 单词原声带</button>` : ''}
-                <button class="action-btn-small" id="btn-open-edit-text">✏️ 校对原文</button>
-                <button class="action-btn" id="start-lesson-quiz" style="background:var(--secondary); color:#FFF; padding:0.48rem 1.05rem; font-size:0.92rem;">📝 本课测验</button>
+                ${lesson.youtube ? `<a class="btn-link-pill" href="${lesson.youtube}" target="_blank" rel="noopener">🎬 Warm-up Video</a>` : ''}
+                ${lesson.keywordsTrackMp3 ? `<button class="action-btn-small" id="btn-toggle-kw-audio" style="background:#E3F2FD; color:#1E6091; border-color:#90CAF9; font-weight:700;">🎧 Key Words Track</button>` : ''}
+                <button class="action-btn-small" id="btn-open-edit-text">✏️ Edit Text</button>
+                <button class="action-btn" id="start-lesson-quiz" style="background:var(--secondary); color:#FFF; padding:0.48rem 1.05rem; font-size:0.92rem;">📝 Unit Quiz</button>
             </div>
         </div>
 
         <!-- Collapsible Official Key Words Track Player -->
         <div class="kw-track-bar" id="kw-track-bar" style="display:none;">
-            <span style="font-size:0.9rem; font-weight:700; color:var(--primary);">🎧 ${lesson.title} · 课本配套单词录音 (Key Words)</span>
+            <span style="font-size:0.9rem; font-weight:700; color:var(--primary);">🎧 ${lesson.title} · Official Key Words Audio</span>
             <audio id="kw-track-audio" controls preload="none" src="${lesson.keywordsTrackMp3 || ''}"></audio>
-            <button class="action-btn-small" id="btn-close-kw-audio">收起</button>
+            <button class="action-btn-small" id="btn-close-kw-audio">Hide</button>
         </div>
 
         <!-- Lead-Reading Controls -->
         <div class="player-toolbar">
             <div class="player-controls-row">
                 <button class="control-btn control-btn-lead" id="btn-start-lead">
-                    <span>🗣️ 开始领读 (跟读模式)</span>
+                    <span>🗣️ Lead Read (Echo)</span>
                 </button>
                 <button class="control-btn control-btn-play" id="btn-start-continuous">
-                    <span>▶️ 连贯朗读整篇</span>
+                    <span>▶️ Read All</span>
                 </button>
                 <button class="control-btn control-btn-stop" id="btn-stop-reading">
-                    <span>⏹️ 停止</span>
+                    <span>⏹️ Stop</span>
                 </button>
-                <button class="control-btn control-btn-pause" id="btn-replay-sentence" title="重听当前句子 (快捷键 R)">
-                    <span>🔁 重读此句</span>
+                <button class="control-btn control-btn-pause" id="btn-replay-sentence" title="Replay sentence (Shortcut: R)">
+                    <span>🔁 Replay</span>
                 </button>
                 <button class="control-btn control-btn-zh ${showAllChinese ? 'active' : ''}" id="btn-toggle-zh">
-                    <span>🇨🇳 ${showAllChinese ? '隐藏整篇译文' : '显示整篇译文'}</span>
+                    <span>🇨🇳 ${showAllChinese ? 'Hide All CN' : 'Show All CN'}</span>
                 </button>
-                <button class="control-btn control-btn-zh-read" id="btn-read-all-zh" title="用中文把整篇故事读给孩子听，先理解意思">
-                    <span>🎧 听整篇中文</span>
+                <button class="control-btn control-btn-zh-read" id="btn-read-all-zh" title="Listen to the whole story in Chinese to understand the meaning first">
+                    <span>🎧 Listen in Chinese</span>
                 </button>
             </div>
 
             <div class="player-settings-row">
                 <div class="setting-item">
-                    <span>发音音源：</span>
+                    <span>Audio:</span>
                     <select class="setting-select" id="select-audio-source">
-                        <option value="official" ${audioSourcePref === 'official' ? 'selected' : ''}>🎙️ 课本官方原声 (推荐)</option>
-                        <option value="tts" ${audioSourcePref === 'tts' ? 'selected' : ''}>🤖 AI 美式英语语音</option>
+                        <option value="official" ${audioSourcePref === 'official' ? 'selected' : ''}>🎙️ Official Audio (Best)</option>
+                        <option value="tts" ${audioSourcePref === 'tts' ? 'selected' : ''}>🤖 AI US English Voice</option>
                     </select>
                 </div>
                 <div class="setting-item">
-                    <span>跟读停顿：</span>
+                    <span>Pause:</span>
                     <select class="setting-select" id="select-pause-mode">
-                        <option value="manual" ${playbackState.pauseMode === 'manual' ? 'selected' : ''}>🔘 等待孩子点下一句 (推荐)</option>
-                        <option value="auto-3" ${playbackState.pauseMode === 'auto-3' ? 'selected' : ''}>⏱️ 自动停顿 3 秒</option>
-                        <option value="auto-5" ${playbackState.pauseMode === 'auto-5' ? 'selected' : ''}>⏱️ 自动停顿 5 秒</option>
-                        <option value="auto-8" ${playbackState.pauseMode === 'auto-8' ? 'selected' : ''}>⏱️ 自动停顿 8 秒</option>
+                        <option value="manual" ${playbackState.pauseMode === 'manual' ? 'selected' : ''}>🔘 Wait for Tap (Recommended)</option>
+                        <option value="auto-3" ${playbackState.pauseMode === 'auto-3' ? 'selected' : ''}>⏱️ Auto Pause 3s</option>
+                        <option value="auto-5" ${playbackState.pauseMode === 'auto-5' ? 'selected' : ''}>⏱️ Auto Pause 5s</option>
+                        <option value="auto-8" ${playbackState.pauseMode === 'auto-8' ? 'selected' : ''}>⏱️ Auto Pause 8s</option>
                     </select>
                 </div>
                 <div class="setting-item">
-                    <span>语速：</span>
+                    <span>Speed:</span>
                     <select class="setting-select" id="select-speed">
-                        <option value="0.75" ${playbackState.speed === 0.75 ? 'selected' : ''}>🐢 慢速 0.75x (跟读推荐)</option>
-                        <option value="0.85" ${playbackState.speed === 0.85 ? 'selected' : ''}>标准 0.85x</option>
-                        <option value="1.0" ${playbackState.speed === 1.0 ? 'selected' : ''}>原速 1.0x</option>
+                        <option value="0.75" ${playbackState.speed === 0.75 ? 'selected' : ''}>🐢 Slow 0.75x (Echo)</option>
+                        <option value="0.85" ${playbackState.speed === 0.85 ? 'selected' : ''}>Normal 0.85x</option>
+                        <option value="1.0" ${playbackState.speed === 1.0 ? 'selected' : ''}>Original 1.0x</option>
                     </select>
                 </div>
                 <span class="audio-status-note ${isCustom ? 'fallback' : ''}" id="audio-status-note">
-                    ${isCustom ? '✏️ 已使用自定义文本（AI语音领读）' : (audioSourcePref === 'official' ? '🎙️ 原声就绪 · 点击任意句子立即领读' : '🤖 AI 美式英语就绪 · 点击任意句子领读')}
+                    ${isCustom ? '✏️ Custom text (AI Voice)' : (audioSourcePref === 'official' ? '🎙️ Official Audio Ready · Tap any sentence' : '🤖 AI US English Ready · Tap any sentence')}
                 </span>
             </div>
         </div>
@@ -1047,36 +1047,36 @@ function renderLessonView(lessonIndex) {
             <div class="echo-info">
                 <span class="echo-icon">🎙️</span>
                 <div>
-                    <div class="echo-title">轮到小朋友跟读啦！</div>
-                    <div class="echo-subtitle">跟着大声读一遍，读完点击绿色按钮继续（或按键盘空格键）</div>
+                    <div class="echo-title">Your turn to read aloud!</div>
+                    <div class="echo-subtitle">Read aloud, then tap the green button (or press Space)</div>
                 </div>
             </div>
             <div class="echo-actions">
-                <button class="btn-echo-zh" id="btn-banner-zh">🔊 听这句中文</button>
-                <button class="btn-echo-replay" id="btn-banner-replay">🔁 没听清，重听一遍</button>
-                <button class="btn-echo-next" id="btn-banner-next">我读完啦，下一句 ➡</button>
+                <button class="btn-echo-zh" id="btn-banner-zh">🔊 Meaning (中文)</button>
+                <button class="btn-echo-replay" id="btn-banner-replay">🔁 Listen Again</button>
+                <button class="btn-echo-next" id="btn-banner-next">I finished reading · Next ➡</button>
             </div>
         </div>
 
         <!-- Tap Mode, Cloze & Focus Controls -->
         <div class="focus-control-bar">
             <div class="focus-control-group">
-                <span style="font-size:0.86rem; font-weight:700; color:#37474F;">点击课文时：</span>
+                <span style="font-size:0.86rem; font-weight:700; color:#37474F;">When tapping story:</span>
                 <div class="cloze-switcher tap-mode-switcher" id="tap-mode-switcher">
-                    <button class="cloze-btn ${currentTapMode === 'sentence' && !isMarkingFocusMode ? 'active' : ''}" data-tap="sentence" title="点句子任何位置直接领读整句">🗣️ 点句领读</button>
-                    <button class="cloze-btn ${currentTapMode === 'word' && !isMarkingFocusMode ? 'active' : ''}" data-tap="word" title="点任意单词发音并查看音标释义">🔍 点词查义</button>
+                    <button class="cloze-btn ${currentTapMode === 'sentence' && !isMarkingFocusMode ? 'active' : ''}" data-tap="sentence" title="Tap anywhere on a sentence to read the whole sentence">🗣️ Tap Sentence</button>
+                    <button class="cloze-btn ${currentTapMode === 'word' && !isMarkingFocusMode ? 'active' : ''}" data-tap="word" title="Tap any word to hear it and view meaning">🔍 Tap Word</button>
                 </div>
                 <div class="cloze-switcher" id="main-cloze-switcher" style="margin-left:4px;">
-                    <button class="cloze-btn ${currentClozeMode === 'normal' ? 'active' : ''}" data-mode="normal">📖 完整课文</button>
-                    <button class="cloze-btn ${currentClozeMode === 'hide-focus' ? 'active' : ''}" data-mode="hide-focus">🙈 隐生词填空</button>
+                    <button class="cloze-btn ${currentClozeMode === 'normal' ? 'active' : ''}" data-mode="normal">📖 Full Story</button>
+                    <button class="cloze-btn ${currentClozeMode === 'hide-focus' ? 'active' : ''}" data-mode="hide-focus">🙈 Hide Focus Words</button>
                 </div>
             </div>
             <div class="focus-control-group">
                 <button class="btn-toggle-mark ${isMarkingFocusMode ? 'active' : ''}" id="btn-toggle-mark-mode">
-                    ${isMarkingFocusMode ? '🎯 圈选生词中 (点单词)' : '✏️ 圈选生词'}
+                    ${isMarkingFocusMode ? '🎯 Marking Mode (Tap words)' : '✏️ Mark Words'}
                 </button>
                 <button class="action-btn-small" id="btn-open-sync" style="background:#FFF3E0; color:#E65100; border-color:#FFCC80; font-weight:700;">
-                    📲 同步给孩子
+                    📲 Sync Device
                 </button>
             </div>
         </div>
@@ -1085,20 +1085,20 @@ function renderLessonView(lessonIndex) {
         <div class="focus-words-bank-card">
             <div class="focus-words-header">
                 <div class="focus-words-title">
-                    <span>⭐ 本课重点生词</span>
-                    <span class="focus-words-stats-pill">⭐ 今日 <b id="today-words-count">0</b> | 📜 往日 <b id="prev-words-count">0</b></span>
+                    <span>⭐ Focus Words</span>
+                    <span class="focus-words-stats-pill">⭐ Today <b id="today-words-count">0</b> | 📜 Earlier <b id="prev-words-count">0</b></span>
                 </div>
                 <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
                     <div class="color-picker-group">
-                        <span style="font-size:0.78rem; color:var(--gray); font-weight:700;">荧光色：</span>
-                        <button class="color-dot-btn color-dot-yellow ${getHighlightColor() === 'yellow' ? 'active' : ''}" data-color="yellow" title="阳光黄"></button>
-                        <button class="color-dot-btn color-dot-pink ${getHighlightColor() === 'pink' ? 'active' : ''}" data-color="pink" title="樱花粉"></button>
-                        <button class="color-dot-btn color-dot-green ${getHighlightColor() === 'green' ? 'active' : ''}" data-color="green" title="苹果绿"></button>
-                        <button class="color-dot-btn color-dot-blue ${getHighlightColor() === 'blue' ? 'active' : ''}" data-color="blue" title="晴空蓝"></button>
+                        <span style="font-size:0.78rem; color:var(--gray); font-weight:700;">Color:</span>
+                        <button class="color-dot-btn color-dot-yellow ${getHighlightColor() === 'yellow' ? 'active' : ''}" data-color="yellow" title="Sunny Yellow"></button>
+                        <button class="color-dot-btn color-dot-pink ${getHighlightColor() === 'pink' ? 'active' : ''}" data-color="pink" title="Sakura Pink"></button>
+                        <button class="color-dot-btn color-dot-green ${getHighlightColor() === 'green' ? 'active' : ''}" data-color="green" title="Apple Green"></button>
+                        <button class="color-dot-btn color-dot-blue ${getHighlightColor() === 'blue' ? 'active' : ''}" data-color="blue" title="Sky Blue"></button>
                     </div>
                     <div class="focus-add-inline">
-                        <input type="text" id="input-add-focus-word" class="focus-add-input" placeholder="输入英文单词" maxlength="30">
-                        <button id="btn-add-focus-input" class="btn-add-focus-word">➕添加</button>
+                        <input type="text" id="input-add-focus-word" class="focus-add-input" placeholder="Type English word..." maxlength="30">
+                        <button id="btn-add-focus-input" class="btn-add-focus-word">➕ Add</button>
                     </div>
                 </div>
             </div>
@@ -1107,24 +1107,24 @@ function renderLessonView(lessonIndex) {
 
         ${isMarkingFocusMode ? `
         <div class="mark-mode-hint-banner">
-            <span>💡 <b>圈选模式开启中</b>：直接点击课文中的任意英文单词，即可加入或取消【今日重点词】！</span>
-            <button class="action-btn-small" id="btn-close-mark-mode" style="padding:0.25rem 0.7rem; font-size:0.82rem; background:#FFE0B2; border-color:#FFB74D; color:#E65100; font-weight:700;">完成圈选</button>
+            <span>💡 <b>Marking Mode On</b>: Tap any English word in the story to add or remove it from <b>Today's Focus</b>!</span>
+            <button class="action-btn-small" id="btn-close-mark-mode" style="padding:0.25rem 0.7rem; font-size:0.82rem; background:#FFE0B2; border-color:#FFB74D; color:#E65100; font-weight:700;">Done</button>
         </div>` : ''}
 
         <!-- Reading Passage Container -->
         <div class="article-container">
             <div class="article-title-block">
                 <div class="article-title-row">
-                    <h2 id="article-title-en" class="article-title-clickable" title="点击朗读英语标题">${lesson.title}</h2>
-                    <button type="button" class="btn-title-speak-en" id="btn-speak-title-en" title="朗读英语标题">🔊 读标题</button>
+                    <h2 id="article-title-en" class="article-title-clickable" title="Tap to hear English title">${lesson.title}</h2>
+                    <button type="button" class="btn-title-speak-en" id="btn-speak-title-en" title="Read English title">🔊 Read Title</button>
                 </div>
                 <div class="article-title-zh-row">
-                    <span class="article-title-zh" id="article-title-zh" title="点击朗读中文标题">${lesson.titleZh}</span>
-                    <button type="button" class="btn-title-speak-zh" id="btn-speak-title-zh" title="朗读中文标题">🔊 听中文</button>
+                    <span class="article-title-zh" id="article-title-zh" title="Tap to hear Chinese title">${lesson.titleZh}</span>
+                    <button type="button" class="btn-title-speak-zh" id="btn-speak-title-zh" title="Read Chinese title">🔊 中文</button>
                 </div>
                 <div class="article-meta-line">
                     <span class="skill-pill">🎯 Reading Skill: ${lesson.skill} (${lesson.skillZh})</span>
-                    <span class="page-pill">课本第 ${lesson.page} 页</span>
+                    <span class="page-pill">Page ${lesson.page}</span>
                 </div>
             </div>
             <div class="article-en-body ${isMarkingFocusMode ? 'marking-active' : (currentTapMode === 'word' ? 'word-lookup-active' : '')}" id="article-body"></div>
@@ -1133,8 +1133,8 @@ function renderLessonView(lessonIndex) {
         <!-- Official 8 Key Words Cards -->
         <div class="lesson-words-section">
             <div class="section-header-title">
-                <span>🔑 本课核心词汇 Key Words（点击听官方发音、看音节与例句）</span>
-                <span style="font-size:0.9rem; color:var(--gray); font-family:'Nunito', sans-serif;">共 ${lesson.keywords.length} 个词</span>
+                <span>🔑 Key Words (Tap for official audio, syllables & example)</span>
+                <span style="font-size:0.9rem; color:var(--gray); font-family:'Nunito', sans-serif;">${lesson.keywords.length} words</span>
             </div>
             <div class="kw-grid" id="kw-grid"></div>
         </div>
@@ -1160,13 +1160,13 @@ function renderLessonView(lessonIndex) {
         const isToday = todayFocus.includes(lw);
         const isPrev = !isToday && allFocus.includes(lw);
         card.className = `kw-card ${isToday ? 'is-today-focus-card' : (isPrev ? 'is-prev-focus-card' : '')}`;
-        const badge = isToday ? '<span class="today-focus-card-badge">⭐ 今日必学</span>'
-            : (isPrev ? '<span class="prev-focus-card-badge">✓ 往日已学</span>' : '');
+        const badge = isToday ? '<span class="today-focus-card-badge">⭐ Today\'s Focus</span>'
+            : (isPrev ? '<span class="prev-focus-card-badge">✓ Earlier</span>' : '');
         card.innerHTML = `
             ${badge}
             <div class="kw-card-top">
                 <span class="kw-card-word">${kw.word}</span>
-                <span class="kw-card-speaker" title="听发音">🔊</span>
+                <span class="kw-card-speaker" title="Listen">🔊</span>
             </div>
             <div class="kw-card-ipa">${kw.pos} ${kw.ipa}</div>
             <div class="kw-card-syllables">🔤 ${kw.syllables}</div>
@@ -1254,7 +1254,7 @@ function renderLessonView(lessonIndex) {
         showAllChinese = !showAllChinese;
         const btn = document.getElementById('btn-toggle-zh');
         btn.classList.toggle('active', showAllChinese);
-        btn.innerHTML = `<span>🇨🇳 ${showAllChinese ? '隐藏整篇译文' : '显示整篇译文'}</span>`;
+        btn.innerHTML = `<span>🇨🇳 ${showAllChinese ? 'Hide All CN' : 'Show All CN'}</span>`;
         document.querySelectorAll('.sentence-zh-inline').forEach(el => {
             el.classList.toggle('hidden', !showAllChinese);
         });
@@ -1269,9 +1269,9 @@ function renderLessonView(lessonIndex) {
         playbackState.useOfficialAudio = !isCustom && audioSourcePref === 'official';
         if (playbackState.useOfficialAudio) {
             preloadUnitAudio(lesson.passageMp3);
-            setAudioStatusNote('🎙️ 原声就绪 · 点击任意句子立即领读', false);
+            setAudioStatusNote('🎙️ Official Audio Ready · Tap any sentence', false);
         } else {
-            setAudioStatusNote('🤖 已切换 AI 美式英语语音', false);
+            setAudioStatusNote('🤖 Switched to AI US English Voice', false);
         }
     };
 
@@ -1374,7 +1374,7 @@ function renderSentenceHtml(sentenceText, opts) {
         const matchedCloze = clozeMode === 'hide-focus' ? wordMatchesSet(tok, clozeTargets) : null;
 
         if (matchedCloze) {
-            return `<span class="masked-word-box" data-word="${escapeHtml(tok)}" data-base="${escapeHtml(matchedCloze)}" title="点击选词填空">[ ? ]</span>`;
+            return `<span class="masked-word-box" data-word="${escapeHtml(tok)}" data-base="${escapeHtml(matchedCloze)}" title="Tap to fill in the blank">[ ? ]</span>`;
         }
 
         const classes = ['en-word-span'];
@@ -1383,8 +1383,8 @@ function renderSentenceHtml(sentenceText, opts) {
         else if (matchedFocus) classes.push('is-prev-focus-word');
 
         const tip = isMarkingFocusMode
-            ? '点击加入/取消今日重点词'
-            : (currentTapMode === 'word' ? '点击听发音并查看释义' : '点击从本句开始领读');
+            ? 'Tap to add/remove Today\'s Focus'
+            : (currentTapMode === 'word' ? 'Tap to hear word & view meaning' : 'Tap to read from this sentence');
 
         return `<span class="${classes.join(' ')}" data-word="${escapeHtml(tok)}" title="${tip}">${escapeHtml(tok)}</span>`;
     }).join('');
@@ -1411,11 +1411,11 @@ function renderArticleBody(container, paragraphs, opts = {}) {
             sentSpan.dataset.sentenceIndex = idx;
 
             const zhToggleHtml = sentObj.zh
-                ? `<span class="sent-trans-toggle ${showAllChinese ? 'open' : ''}" data-idx="${idx}" title="查看/隐藏本句中文翻译">译</span>`
+                ? `<span class="sent-trans-toggle ${showAllChinese ? 'open' : ''}" data-idx="${idx}" title="Show/Hide Chinese translation">CN</span>`
                 : ' ';
 
             sentSpan.innerHTML =
-                `<span class="sentence-play-tag" title="点击从本句开始领读">▶</span>` +
+                `<span class="sentence-play-tag" title="Tap to read from this sentence">▶</span>` +
                 renderSentenceHtml(sentObj.en, opts) +
                 zhToggleHtml;
 
@@ -1425,9 +1425,9 @@ function renderArticleBody(container, paragraphs, opts = {}) {
                 zhBlock = document.createElement('div');
                 zhBlock.className = `sentence-zh-inline ${showAllChinese ? '' : 'hidden'}`;
                 zhBlock.dataset.zhIndex = idx;
-                zhBlock.title = '点击朗读这句中文意思';
+                zhBlock.title = 'Tap to hear Chinese meaning';
                 zhBlock.innerHTML = `
-                    <button type="button" class="btn-speak-zh-inline" title="听这句中文意思">🔊 听中文</button>
+                    <button type="button" class="btn-speak-zh-inline" title="Listen to Chinese meaning">🔊 中文</button>
                     <span class="sentence-zh-text">${escapeHtml(sentObj.zh)}</span>
                 `;
                 zhBlock.addEventListener('click', (e) => {
@@ -1520,7 +1520,7 @@ function playCurrentSentence() {
     if (playbackState.sentenceIndex >= playbackState.sentences.length) {
         stopPlayback();
         speakEnglish('Great job! You finished reading the whole passage!', 0.95);
-        alert('🎉 太棒啦！整篇英语课文领读跟读完成！继续加油！');
+        alert('🎉 Awesome job! You finished reading the whole passage!');
         return;
     }
 
@@ -1636,14 +1636,14 @@ function openWordModal(rawWord, unitIndex = currentLessonIndex) {
     document.getElementById('btn-word-slow').onclick = () => playWordAudio(info.word, info.mp3, true);
     document.getElementById('btn-word-spell').onclick = () => spellWordAloud(info.word);
     const speakWordZh = () => {
-        if (info.zh && !info.zh.startsWith('（点击')) {
+        if (info.zh && !info.zh.startsWith('(Tap Listen') && !info.zh.startsWith('（点击')) {
             speakChinese(info.zh.replace(/；/g, '，'), 0.88);
         }
     };
     const btnWordZh = document.getElementById('btn-word-zh-audio');
     const meaningBox = document.getElementById('modal-word-meaning-box');
     if (btnWordZh) {
-        btnWordZh.style.display = (info.zh && !info.zh.startsWith('（点击')) ? 'inline-flex' : 'none';
+        btnWordZh.style.display = (info.zh && !info.zh.startsWith('(Tap Listen') && !info.zh.startsWith('（点击')) ? 'inline-flex' : 'none';
         btnWordZh.onclick = (e) => {
             e.stopPropagation();
             speakWordZh();
@@ -1655,7 +1655,7 @@ function openWordModal(rawWord, unitIndex = currentLessonIndex) {
     const btnFocus = document.getElementById('btn-word-focus');
     const refreshFocusBtn = () => {
         const isToday = getTodayFocusWords(unitIndex).includes(info.word.toLowerCase());
-        btnFocus.textContent = isToday ? '✅ 已在今日重点' : '⭐ 加入今日重点';
+        btnFocus.textContent = isToday ? '✅ In Today\'s Focus' : '⭐ Add to Today\'s Focus';
     };
     refreshFocusBtn();
     btnFocus.onclick = () => {
@@ -1693,7 +1693,7 @@ closeWordModalBtn.onclick = () => wordModal.classList.add('hidden');
 closeEditModalBtn.onclick = () => editTextModal.classList.add('hidden');
 btnCancelEdit.onclick = () => editTextModal.classList.add('hidden');
 btnResetText.onclick = () => {
-    if (confirm('确定恢复本课为课本默认原文（并恢复官方原声逐句对齐）吗？')) {
+    if (confirm('Reset this unit to the original textbook story and official audio timing?')) {
         resetCustomLessonText(currentEditingLessonIndex);
         editTextModal.classList.add('hidden');
         renderLessonView(currentEditingLessonIndex);
@@ -1712,7 +1712,7 @@ btnSaveText.onclick = () => {
 function openClozeQuizModal(actualWord, baseWord, lessonIndex, onRevealed) {
     clozeQuizModal.classList.remove('hidden');
     const info = lookupWordInfo(baseWord, lessonIndex);
-    clozeQuizHint.textContent = info.zh || `提示首字母：${actualWord[0].toUpperCase()}...`;
+    clozeQuizHint.textContent = info.zh || `First letter hint: ${actualWord[0].toUpperCase()}...`;
 
     btnClozeListen.onclick = () => playWordAudio(actualWord, info.mp3, false);
     playWordAudio(actualWord, info.mp3, false);
@@ -1772,7 +1772,7 @@ function openSyncModal(lessonIndex) {
     const todayWords = getTodayFocusWords(lessonIndex);
     const lesson = lessonData[lessonIndex];
 
-    syncSummaryBadge.textContent = `${lesson.title} · ⭐今日 ${todayWords.length} 词 / 📜往日 ${words.length - todayWords.length} 词`;
+    syncSummaryBadge.textContent = `${lesson.title} · ⭐ Today: ${todayWords.length} | 📜 Earlier: ${words.length - todayWords.length}`;
 
     const payload = { t: 'r200', v: 1, l: lessonIndex, w: words, tw: todayWords };
     const encoded = encodeSyncData(payload);
@@ -1793,18 +1793,18 @@ function openSyncModal(lessonIndex) {
                 correctLevel: QRCode.CorrectLevel.M
             });
         } catch (e) {
-            syncQrcodeContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--gray);">二维码生成失败，请点击下方复制链接</span>';
+            syncQrcodeContainer.innerHTML = '<span style="font-size:0.85rem; color:var(--gray);">QR generation failed. Please copy the link below.</span>';
         }
     }
 
     btnCopySyncLink.onclick = () => {
         if (navigator.clipboard) {
             navigator.clipboard.writeText(syncUrl).then(() => {
-                btnCopySyncLink.textContent = '✅ 已复制同步链接！';
-                setTimeout(() => btnCopySyncLink.textContent = '📋 复制同步链接', 1800);
+                btnCopySyncLink.textContent = '✅ Link Copied!';
+                setTimeout(() => btnCopySyncLink.textContent = '📋 Copy Sync Link', 1800);
             });
         } else {
-            prompt('请复制下方同步链接：', syncUrl);
+            prompt('Copy sync link below:', syncUrl);
         }
     };
 }
@@ -1823,9 +1823,9 @@ window.addEventListener('click', (e) => {
 function renderCustomPracticeView() {
     mainContent.innerHTML = `
         <div class="custom-practice-container">
-            <h2 style="font-family:'ZCOOL KuaiLe', sans-serif; color:var(--primary); font-size:1.55rem; margin-bottom:0.45rem;">✍️ 随练与英语自由朗读</h2>
+            <h2 style="font-family:'ZCOOL KuaiLe', sans-serif; color:var(--primary); font-size:1.55rem; margin-bottom:0.45rem;">✍️ Free Practice & Read Aloud</h2>
             <p style="color:var(--gray); font-size:0.94rem; margin-bottom:1.1rem;">
-                粘贴或输入任何课外英语故事、作业句子，或让孩子用麦克风说英语，系统会自动断句并开启逐句点读、跟读停顿与慢速朗读。
+                Paste or type any English story or homework sentences, or use your microphone to speak English. It will split sentences for tap-to-read and echo practice.
             </p>
 
             <textarea id="custom-text-input" class="custom-textarea" placeholder="Paste or type any English sentences here (e.g. Zero is a tricky number. Honeybees can count!)..."></textarea>
@@ -1833,25 +1833,25 @@ function renderCustomPracticeView() {
             <div class="custom-actions-row">
                 <button class="voice-mic-btn" id="btn-voice-input">
                     <span id="mic-icon">🎤</span>
-                    <span id="mic-label">英语语音输入</span>
+                    <span id="mic-label">Voice Input (EN)</span>
                 </button>
-                <button class="control-btn control-btn-lead" id="btn-analyze-custom">🚀 生成点读课文</button>
-                <button class="action-btn-small" id="btn-clear-custom">🧹 清空</button>
+                <button class="control-btn control-btn-lead" id="btn-analyze-custom">🚀 Build Reading Passage</button>
+                <button class="action-btn-small" id="btn-clear-custom">🧹 Clear</button>
             </div>
 
             <div class="quick-sample-tags">
-                <span>快捷示例：</span>
-                <span class="sample-tag" data-val="Zero is a tricky number. For a long time, even humans had trouble with it. Amazingly, honeybees seem to understand the idea of zero.">Unit 1 选段</span>
-                <span class="sample-tag" data-val="Exercise is a great way to stay healthy. Aerobic exercise is long and steady. It makes your heart stronger and boosts your immune system.">Unit 7 选段</span>
-                <span class="sample-tag" data-val="Who designed the current U.S. flag? Surprisingly, it was a high school student! And he finally got his A!">Unit 16 选段</span>
+                <span>Quick Samples:</span>
+                <span class="sample-tag" data-val="Zero is a tricky number. For a long time, even humans had trouble with it. Amazingly, honeybees seem to understand the idea of zero.">Unit 1 Sample</span>
+                <span class="sample-tag" data-val="Exercise is a great way to stay healthy. Aerobic exercise is long and steady. It makes your heart stronger and boosts your immune system.">Unit 7 Sample</span>
+                <span class="sample-tag" data-val="Who designed the current U.S. flag? Surprisingly, it was a high school student! And he finally got his A!">Unit 16 Sample</span>
             </div>
 
             <div id="custom-result-area" style="display:none; margin-top:1.8rem;">
                 <div class="player-toolbar">
                     <div class="player-controls-row">
-                        <button class="control-btn control-btn-lead" id="custom-btn-lead">🗣️ 开始领读 (跟读模式)</button>
-                        <button class="control-btn control-btn-play" id="custom-btn-play">▶️ 连贯朗读</button>
-                        <button class="control-btn control-btn-stop" id="custom-btn-stop">⏹️ 停止</button>
+                        <button class="control-btn control-btn-lead" id="custom-btn-lead">🗣️ Lead Read (Echo)</button>
+                        <button class="control-btn control-btn-play" id="custom-btn-play">▶️ Read All</button>
+                        <button class="control-btn control-btn-stop" id="custom-btn-stop">⏹️ Stop</button>
                     </div>
                 </div>
 
@@ -1859,20 +1859,20 @@ function renderCustomPracticeView() {
                     <div class="echo-info">
                         <span class="echo-icon">🎙️</span>
                         <div>
-                            <div class="echo-title">轮到小朋友跟读啦！</div>
-                            <div class="echo-subtitle">读完点击绿色按钮继续（或按空格键）</div>
+                            <div class="echo-title">Your turn to read aloud!</div>
+                            <div class="echo-subtitle">Read aloud, then tap the green button (or press Space)</div>
                         </div>
                     </div>
                     <div class="echo-actions">
-                        <button class="btn-echo-replay" id="btn-banner-replay">🔁 重听</button>
-                        <button class="btn-echo-next" id="btn-banner-next">我读完啦，下一句 ➡</button>
+                        <button class="btn-echo-replay" id="btn-banner-replay">🔁 Replay</button>
+                        <button class="btn-echo-next" id="btn-banner-next">I finished reading · Next ➡</button>
                     </div>
                 </div>
 
                 <div class="article-container">
                     <div class="article-title-block">
                         <h2>Custom Reading Practice</h2>
-                        <div class="article-title-zh">点击任意句子即可逐句领读</div>
+                        <div class="article-title-zh">Tap any sentence to hear and practice</div>
                     </div>
                     <div class="article-en-body" id="custom-article-body"></div>
                 </div>
@@ -1910,13 +1910,13 @@ function renderCustomPracticeView() {
             recognition.onend = () => {
                 isListening = false;
                 voiceBtn.classList.remove('listening');
-                micLabel.textContent = '英语语音输入';
+                micLabel.textContent = 'Voice Input (EN)';
                 micIcon.textContent = '🎤';
             };
             recognition.onerror = () => {
                 isListening = false;
                 voiceBtn.classList.remove('listening');
-                micLabel.textContent = '英语语音输入';
+                micLabel.textContent = 'Voice Input (EN)';
                 micIcon.textContent = '🎤';
             };
         } catch (e) {}
@@ -1924,7 +1924,7 @@ function renderCustomPracticeView() {
 
     voiceBtn.onclick = () => {
         if (!recognition) {
-            alert('当前浏览器暂不支持网页英文录音识别，可直接点击输入框使用系统键盘自带的语音键说话！');
+            alert('Speech recognition is not supported in this browser. Tap the text box and use your keyboard dictation mic instead!');
             return;
         }
         if (isListening) recognition.abort();
@@ -1996,29 +1996,29 @@ function startQuiz(scopeKeywords = null, returnLessonIndex = null) {
     }
     const options = [target, ...distractors].sort(() => Math.random() - 0.5);
 
-    const scopeLabel = returnLessonIndex !== null ? lessonData[returnLessonIndex].title : '全册 128 个核心词';
+    const scopeLabel = returnLessonIndex !== null ? lessonData[returnLessonIndex].title : 'All 128 Key Words (Book 1)';
 
     mainContent.innerHTML = `
         <div class="quiz-container">
             <div class="quiz-top-bar">
-                <button class="back-btn" id="exit-quiz">⬅ ${returnLessonIndex !== null ? '返回本课' : '返回目录'}</button>
+                <button class="back-btn" id="exit-quiz">⬅ ${returnLessonIndex !== null ? 'Back to Unit' : 'All Units'}</button>
                 <div class="cloze-switcher">
-                    <button class="cloze-btn ${quizMode === 'listen' ? 'active' : ''}" id="qmode-listen">🎧 听音选词</button>
-                    <button class="cloze-btn ${quizMode === 'meaning' ? 'active' : ''}" id="qmode-meaning">🔤 看词选义</button>
+                    <button class="cloze-btn ${quizMode === 'listen' ? 'active' : ''}" id="qmode-listen">🎧 Listen & Choose</button>
+                    <button class="cloze-btn ${quizMode === 'meaning' ? 'active' : ''}" id="qmode-meaning">🔤 Word to Meaning</button>
                 </div>
-                <span class="quiz-streak-pill">🔥 连对 ${quizStreak} 题</span>
+                <span class="quiz-streak-pill">🔥 Streak: ${quizStreak}</span>
             </div>
 
-            <div style="font-size:0.88rem; color:var(--gray); font-weight:600;">测验范围：${scopeLabel}</div>
+            <div style="font-size:0.88rem; color:var(--gray); font-weight:600;">Quiz Scope: ${scopeLabel}</div>
 
             <div class="quiz-question-box">
                 ${quizMode === 'listen' ? `
-                    <button class="quiz-listen-btn" id="btn-quiz-play">🔊 点击听单词原声</button>
-                    <div class="quiz-question-sub">听一听，选出对应的英文单词和中文意思！</div>
+                    <button class="quiz-listen-btn" id="btn-quiz-play">🔊 Tap to Listen</button>
+                    <div class="quiz-question-sub">Listen carefully and choose the matching word and Chinese meaning!</div>
                 ` : `
                     <div class="quiz-question-word">${target.word}</div>
                     <div class="quiz-question-sub">${target.pos} ${target.ipa} · ${target.syllables}</div>
-                    <button class="action-btn-small" id="btn-quiz-play" style="margin-top:0.6rem;">🔊 听发音</button>
+                    <button class="action-btn-small" id="btn-quiz-play" style="margin-top:0.6rem;">🔊 Listen</button>
                 `}
             </div>
 
@@ -2034,7 +2034,7 @@ function startQuiz(scopeKeywords = null, returnLessonIndex = null) {
             </div>
 
             <div id="quiz-feedback"></div>
-            <button class="btn-next" id="btn-next" style="display:none;">下一题 ➡</button>
+            <button class="btn-next" id="btn-next" style="display:none;">Next ➡</button>
         </div>
     `;
 
@@ -2061,14 +2061,14 @@ function startQuiz(scopeKeywords = null, returnLessonIndex = null) {
             if (btn.dataset.word === target.word) {
                 btn.classList.add('correct');
                 quizStreak++;
-                feedback.textContent = `🎉 答对啦！${target.word} — ${target.zh}`;
+                feedback.textContent = `🎉 Correct! ${target.word} — ${target.zh}`;
                 feedback.style.color = '#2A9D8F';
                 speakEnglish('Awesome! ' + target.word, 0.92);
             } else {
                 btn.classList.add('wrong');
                 quizStreak = 0;
                 optBtns.forEach(b => { if (b.dataset.word === target.word) b.classList.add('correct'); });
-                feedback.textContent = `💡 正确答案是：${target.word}（${target.zh}）`;
+                feedback.textContent = `💡 Answer: ${target.word} (${target.zh})`;
                 feedback.style.color = '#E53935';
                 playWordAudio(target.word, target.mp3, false);
             }
