@@ -5775,5 +5775,2509 @@ window.vocabDict = {
     "pos": "n.",
     "zh": "仪式；典礼",
     "example": "Heft attended the new flag ceremony at the White House."
+  },
+  "a": {
+    "pos": "art.",
+    "zh": "一（个、只等）"
+  },
+  "an": {
+    "pos": "art.",
+    "zh": "一（个、只等，用于元音音素前）"
+  },
+  "the": {
+    "pos": "art.",
+    "zh": "这；那（定冠词）"
+  },
+  "is": {
+    "pos": "v.",
+    "zh": "是"
+  },
+  "am": {
+    "pos": "v.",
+    "zh": "是"
+  },
+  "are": {
+    "pos": "v.",
+    "zh": "是"
+  },
+  "was": {
+    "pos": "v.",
+    "zh": "是（am/is 的过去式）"
+  },
+  "were": {
+    "pos": "v.",
+    "zh": "是（are 的过去式）"
+  },
+  "be": {
+    "pos": "v.",
+    "zh": "是；成为；存在"
+  },
+  "being": {
+    "pos": "v./n.",
+    "zh": "是；存在；作为"
+  },
+  "has": {
+    "pos": "v.",
+    "zh": "有；吃；进行（have 的第三人称单数）"
+  },
+  "have": {
+    "pos": "v.",
+    "zh": "有；拥有；吃；进行"
+  },
+  "had": {
+    "pos": "v.",
+    "zh": "有；经历（have 的过去式）"
+  },
+  "do": {
+    "pos": "v./aux.",
+    "zh": "做；干；助动词"
+  },
+  "does": {
+    "pos": "v./aux.",
+    "zh": "做；助动词（do 的第三人称单数）"
+  },
+  "did": {
+    "pos": "v./aux.",
+    "zh": "做；助动词（do 的过去式）"
+  },
+  "can": {
+    "pos": "modal v./n.",
+    "zh": "能；可以；罐头"
+  },
+  "could": {
+    "pos": "modal v.",
+    "zh": "能；可以（can 的过去式）"
+  },
+  "would": {
+    "pos": "modal v.",
+    "zh": "将；愿意；会（will 的过去式）"
+  },
+  "may": {
+    "pos": "modal v.",
+    "zh": "可能；也许；可以"
+  },
+  "didn't": {
+    "pos": "contr.",
+    "zh": "没有（did not 的缩写）"
+  },
+  "don't": {
+    "pos": "contr.",
+    "zh": "不；不要（do not 的缩写）"
+  },
+  "doesn't": {
+    "pos": "contr.",
+    "zh": "不；没有（does not 的缩写）"
+  },
+  "isn't": {
+    "pos": "contr.",
+    "zh": "不是（is not 的缩写）"
+  },
+  "aren't": {
+    "pos": "contr.",
+    "zh": "不是（are not 的缩写）"
+  },
+  "wasn't": {
+    "pos": "contr.",
+    "zh": "不是（was not 的缩写）"
+  },
+  "weren't": {
+    "pos": "contr.",
+    "zh": "不是（were not 的缩写）"
+  },
+  "couldn't": {
+    "pos": "contr.",
+    "zh": "不能（could not 的缩写）"
+  },
+  "can't": {
+    "pos": "contr.",
+    "zh": "不能（cannot 的缩写）"
+  },
+  "won't": {
+    "pos": "contr.",
+    "zh": "将不；不会（will not 的缩写）"
+  },
+  "you'll": {
+    "pos": "contr.",
+    "zh": "你将；你会（you will 的缩写）"
+  },
+  "i'll": {
+    "pos": "contr.",
+    "zh": "我将；我会（I will 的缩写）"
+  },
+  "i'm": {
+    "pos": "contr.",
+    "zh": "我是（I am 的缩写）"
+  },
+  "it's": {
+    "pos": "contr.",
+    "zh": "它是（it is 的缩写）"
+  },
+  "that's": {
+    "pos": "contr.",
+    "zh": "那是（that is 的缩写）"
+  },
+  "there's": {
+    "pos": "contr.",
+    "zh": "有（there is 的缩写）"
+  },
+  "they're": {
+    "pos": "contr.",
+    "zh": "他们是（they are 的缩写）"
+  },
+  "we're": {
+    "pos": "contr.",
+    "zh": "我们是（we are 的缩写）"
+  },
+  "you're": {
+    "pos": "contr.",
+    "zh": "你是；你们是（you are 的缩写）"
+  },
+  "haven't": {
+    "pos": "contr.",
+    "zh": "还没有（have not 的缩写）"
+  },
+  "hasn't": {
+    "pos": "contr.",
+    "zh": "还没有（has not 的缩写）"
+  },
+  "i": {
+    "pos": "pron.",
+    "zh": "我"
+  },
+  "me": {
+    "pos": "pron.",
+    "zh": "我（宾格）"
+  },
+  "my": {
+    "pos": "pron.",
+    "zh": "我的"
+  },
+  "we": {
+    "pos": "pron.",
+    "zh": "我们"
+  },
+  "us": {
+    "pos": "pron.",
+    "zh": "我们（宾格）"
+  },
+  "our": {
+    "pos": "pron.",
+    "zh": "我们的"
+  },
+  "you": {
+    "pos": "pron.",
+    "zh": "你；你们"
+  },
+  "your": {
+    "pos": "pron.",
+    "zh": "你的；你们的"
+  },
+  "he": {
+    "pos": "pron.",
+    "zh": "他"
+  },
+  "him": {
+    "pos": "pron.",
+    "zh": "他（宾格）"
+  },
+  "his": {
+    "pos": "pron.",
+    "zh": "他的"
+  },
+  "himself": {
+    "pos": "pron.",
+    "zh": "他自己"
+  },
+  "she": {
+    "pos": "pron.",
+    "zh": "她"
+  },
+  "her": {
+    "pos": "pron.",
+    "zh": "她；她的"
+  },
+  "herself": {
+    "pos": "pron.",
+    "zh": "她自己"
+  },
+  "it": {
+    "pos": "pron.",
+    "zh": "它"
+  },
+  "its": {
+    "pos": "pron.",
+    "zh": "它的"
+  },
+  "they": {
+    "pos": "pron.",
+    "zh": "他们；她们；它们"
+  },
+  "them": {
+    "pos": "pron.",
+    "zh": "他们；她们；它们（宾格）"
+  },
+  "their": {
+    "pos": "pron.",
+    "zh": "他们的；她们的；它们的"
+  },
+  "themselves": {
+    "pos": "pron.",
+    "zh": "他们自己；她们自己"
+  },
+  "this": {
+    "pos": "pron./det.",
+    "zh": "这；这个"
+  },
+  "that": {
+    "pos": "pron./conj.",
+    "zh": "那；那个；（引导从句）"
+  },
+  "these": {
+    "pos": "pron./det.",
+    "zh": "这些"
+  },
+  "who": {
+    "pos": "pron.",
+    "zh": "谁；（关系代词）"
+  },
+  "what": {
+    "pos": "pron.",
+    "zh": "什么；所……的事物"
+  },
+  "where": {
+    "pos": "adv./conj.",
+    "zh": "哪里；在……的地方"
+  },
+  "when": {
+    "pos": "adv./conj.",
+    "zh": "什么时候；当……时"
+  },
+  "why": {
+    "pos": "adv.",
+    "zh": "为什么"
+  },
+  "how": {
+    "pos": "adv.",
+    "zh": "怎样；如何；多么"
+  },
+  "all": {
+    "pos": "det./pron.",
+    "zh": "所有的；全部"
+  },
+  "some": {
+    "pos": "det./pron.",
+    "zh": "一些；若干"
+  },
+  "any": {
+    "pos": "det./pron.",
+    "zh": "任何；一些"
+  },
+  "no": {
+    "pos": "adv./det.",
+    "zh": "没有；不"
+  },
+  "not": {
+    "pos": "adv.",
+    "zh": "不；不是"
+  },
+  "none": {
+    "pos": "pron.",
+    "zh": "没有一个；毫无"
+  },
+  "each": {
+    "pos": "det./pron.",
+    "zh": "每个；各自"
+  },
+  "both": {
+    "pos": "det./pron.",
+    "zh": "两者都；双方"
+  },
+  "other": {
+    "pos": "adj./pron.",
+    "zh": "其他的；另一个"
+  },
+  "another": {
+    "pos": "det./pron.",
+    "zh": "另一个；再一个"
+  },
+  "others": {
+    "pos": "pron.",
+    "zh": "其他人；其余"
+  },
+  "many": {
+    "pos": "det./adj.",
+    "zh": "许多的"
+  },
+  "more": {
+    "pos": "det./adv.",
+    "zh": "更多的；更"
+  },
+  "most": {
+    "pos": "det./adv.",
+    "zh": "最多的；大多数；最"
+  },
+  "much": {
+    "pos": "det./adv.",
+    "zh": "许多；非常"
+  },
+  "few": {
+    "pos": "det./adj.",
+    "zh": "很少的；几个"
+  },
+  "fewer": {
+    "pos": "adj./det.",
+    "zh": "更少的"
+  },
+  "less": {
+    "pos": "adj./adv.",
+    "zh": "更少的；更少"
+  },
+  "little": {
+    "pos": "adj./det.",
+    "zh": "小的；一点儿；少"
+  },
+  "such": {
+    "pos": "det./adj.",
+    "zh": "这样的；如此的"
+  },
+  "same": {
+    "pos": "adj.",
+    "zh": "相同的；一样的"
+  },
+  "own": {
+    "pos": "adj./v.",
+    "zh": "自己的；拥有"
+  },
+  "anyone": {
+    "pos": "pron.",
+    "zh": "任何人"
+  },
+  "everyone": {
+    "pos": "pron.",
+    "zh": "每个人；大家"
+  },
+  "everything": {
+    "pos": "pron.",
+    "zh": "每件事；一切"
+  },
+  "something": {
+    "pos": "pron.",
+    "zh": "某事；某物"
+  },
+  "in": {
+    "pos": "prep.",
+    "zh": "在……里面；在（某段时间）"
+  },
+  "on": {
+    "pos": "prep.",
+    "zh": "在……上面；在（某天）"
+  },
+  "at": {
+    "pos": "prep.",
+    "zh": "在（某处、某时刻）"
+  },
+  "to": {
+    "pos": "prep.",
+    "zh": "到；向；给；（不定式符号）"
+  },
+  "for": {
+    "pos": "prep./conj.",
+    "zh": "为了；给；因为；持续……"
+  },
+  "of": {
+    "pos": "prep.",
+    "zh": "……的；属于"
+  },
+  "with": {
+    "pos": "prep.",
+    "zh": "和……一起；用；带有"
+  },
+  "without": {
+    "pos": "prep.",
+    "zh": "没有；缺少"
+  },
+  "from": {
+    "pos": "prep.",
+    "zh": "从；来自"
+  },
+  "onto": {
+    "pos": "prep.",
+    "zh": "到……上面；向……上"
+  },
+  "than": {
+    "pos": "conj./prep.",
+    "zh": "比；与……相比"
+  },
+  "past": {
+    "pos": "n./adj./prep.",
+    "zh": "过去；过去的；经过"
+  },
+  "fun": {
+    "pos": "n./adj.",
+    "zh": "乐趣；有趣的；好玩的"
+  },
+  "main": {
+    "pos": "adj.",
+    "zh": "主要的；最重要的"
+  },
+  "sure": {
+    "pos": "adj./adv.",
+    "zh": "确定的；当然的；没问题"
+  },
+  "hidden": {
+    "pos": "adj./v.",
+    "zh": "隐藏的；秘密的（hide 的过去分词）"
+  },
+  "hide": {
+    "pos": "v.",
+    "zh": "隐藏；躲藏"
+  },
+  "hid": {
+    "pos": "v.",
+    "zh": "隐藏（hide 的过去式）"
+  },
+  "begin": {
+    "pos": "v.",
+    "zh": "开始"
+  },
+  "began": {
+    "pos": "v.",
+    "zh": "开始（begin 的过去式）"
+  },
+  "break": {
+    "pos": "v.",
+    "zh": "打破；折断"
+  },
+  "broke": {
+    "pos": "v.",
+    "zh": "打破（break 的过去式）"
+  },
+  "grow": {
+    "pos": "v.",
+    "zh": "生长；成长；变得"
+  },
+  "grew": {
+    "pos": "v.",
+    "zh": "生长；变得（grow 的过去式）"
+  },
+  "wore": {
+    "pos": "v.",
+    "zh": "穿；戴（wear 的过去式）"
+  },
+  "ate": {
+    "pos": "v.",
+    "zh": "吃（eat 的过去式）"
+  },
+  "drank": {
+    "pos": "v.",
+    "zh": "喝（drink 的过去式）"
+  },
+  "swim": {
+    "pos": "v.",
+    "zh": "游泳"
+  },
+  "swam": {
+    "pos": "v.",
+    "zh": "游泳（swim 的过去式）"
+  },
+  "run": {
+    "pos": "v./n.",
+    "zh": "跑；奔跑；运转"
+  },
+  "ran": {
+    "pos": "v.",
+    "zh": "跑（run 的过去式）"
+  },
+  "lost": {
+    "pos": "v./adj.",
+    "zh": "失去；迷失的（lose 的过去式）"
+  },
+  "held": {
+    "pos": "v.",
+    "zh": "拿；握；举行（hold 的过去式）"
+  },
+  "meet": {
+    "pos": "v.",
+    "zh": "遇见；见面"
+  },
+  "met": {
+    "pos": "v.",
+    "zh": "遇见（meet 的过去式）"
+  },
+  "send": {
+    "pos": "v.",
+    "zh": "发送；寄出"
+  },
+  "sent": {
+    "pos": "v.",
+    "zh": "发送；寄（send 的过去式）"
+  },
+  "built": {
+    "pos": "v.",
+    "zh": "建造（build 的过去式）"
+  },
+  "pay": {
+    "pos": "v./n.",
+    "zh": "支付；工资"
+  },
+  "paid": {
+    "pos": "v.",
+    "zh": "支付（pay 的过去式）"
+  },
+  "sell": {
+    "pos": "v.",
+    "zh": "卖；出售"
+  },
+  "sold": {
+    "pos": "v.",
+    "zh": "卖（sell 的过去式）"
+  },
+  "sleep": {
+    "pos": "v./n.",
+    "zh": "睡觉；睡眠"
+  },
+  "slept": {
+    "pos": "v.",
+    "zh": "睡觉（sleep 的过去式）"
+  },
+  "speak": {
+    "pos": "v.",
+    "zh": "说；讲"
+  },
+  "spoke": {
+    "pos": "v.",
+    "zh": "说；讲（speak 的过去式）"
+  },
+  "spend": {
+    "pos": "v.",
+    "zh": "花费（时间、金钱）"
+  },
+  "spent": {
+    "pos": "v.",
+    "zh": "花费（spend 的过去式）"
+  },
+  "stood": {
+    "pos": "v.",
+    "zh": "站立（stand 的过去式）"
+  },
+  "taught": {
+    "pos": "v.",
+    "zh": "教（teach 的过去式）"
+  },
+  "wrote": {
+    "pos": "v.",
+    "zh": "写（write 的过去式）"
+  },
+  "understood": {
+    "pos": "v.",
+    "zh": "理解（understand 的过去式）"
+  },
+  "forget": {
+    "pos": "v.",
+    "zh": "忘记"
+  },
+  "forgot": {
+    "pos": "v.",
+    "zh": "忘记（forget 的过去式）"
+  },
+  "lead": {
+    "pos": "v./n.",
+    "zh": "引导；带领"
+  },
+  "led": {
+    "pos": "v.",
+    "zh": "引导；带领（lead 的过去式）"
+  },
+  "rise": {
+    "pos": "v.",
+    "zh": "升起；上升"
+  },
+  "rose": {
+    "pos": "v./n.",
+    "zh": "升起（rise 的过去式）；玫瑰"
+  },
+  "by": {
+    "pos": "prep.",
+    "zh": "被；由；通过；在……旁边"
+  },
+  "about": {
+    "pos": "prep./adv.",
+    "zh": "关于；大约"
+  },
+  "into": {
+    "pos": "prep.",
+    "zh": "进入；成为"
+  },
+  "over": {
+    "pos": "prep./adv.",
+    "zh": "在……上方；越过；结束"
+  },
+  "under": {
+    "pos": "prep.",
+    "zh": "在……下面"
+  },
+  "between": {
+    "pos": "prep.",
+    "zh": "在……之间"
+  },
+  "among": {
+    "pos": "prep.",
+    "zh": "在……之中（三者及以上）"
+  },
+  "across": {
+    "pos": "prep./adv.",
+    "zh": "横过；穿过；在……对面"
+  },
+  "toward": {
+    "pos": "prep.",
+    "zh": "朝；向"
+  },
+  "behind": {
+    "pos": "prep./adv.",
+    "zh": "在……后面"
+  },
+  "below": {
+    "pos": "prep./adv.",
+    "zh": "在……下面"
+  },
+  "before": {
+    "pos": "prep./conj.",
+    "zh": "在……之前"
+  },
+  "after": {
+    "pos": "prep./conj.",
+    "zh": "在……之后"
+  },
+  "as": {
+    "pos": "prep./conj.",
+    "zh": "作为；像；当……时"
+  },
+  "like": {
+    "pos": "v./prep.",
+    "zh": "喜欢；像……一样；例如"
+  },
+  "and": {
+    "pos": "conj.",
+    "zh": "和；与；并且"
+  },
+  "or": {
+    "pos": "conj.",
+    "zh": "或者；还是"
+  },
+  "but": {
+    "pos": "conj.",
+    "zh": "但是；然而"
+  },
+  "so": {
+    "pos": "conj./adv.",
+    "zh": "所以；因此；如此"
+  },
+  "because": {
+    "pos": "conj.",
+    "zh": "因为"
+  },
+  "while": {
+    "pos": "conj./n.",
+    "zh": "当……时；然而；一会儿"
+  },
+  "then": {
+    "pos": "adv.",
+    "zh": "然后；那时"
+  },
+  "there": {
+    "pos": "adv.",
+    "zh": "在那里；（there be 表示存在）"
+  },
+  "up": {
+    "pos": "adv./prep.",
+    "zh": "向上；起来"
+  },
+  "down": {
+    "pos": "adv./prep.",
+    "zh": "向下；往下"
+  },
+  "out": {
+    "pos": "adv.",
+    "zh": "出去；向外"
+  },
+  "away": {
+    "pos": "adv.",
+    "zh": "离开；远离"
+  },
+  "back": {
+    "pos": "adv./n.",
+    "zh": "向后；回来；背部"
+  },
+  "now": {
+    "pos": "adv.",
+    "zh": "现在；目前"
+  },
+  "soon": {
+    "pos": "adv.",
+    "zh": "很快；不久"
+  },
+  "later": {
+    "pos": "adv.",
+    "zh": "后来；以后"
+  },
+  "today": {
+    "pos": "n./adv.",
+    "zh": "今天"
+  },
+  "ago": {
+    "pos": "adv.",
+    "zh": "……以前"
+  },
+  "just": {
+    "pos": "adv.",
+    "zh": "刚刚；只是；恰好"
+  },
+  "even": {
+    "pos": "adv.",
+    "zh": "甚至；连"
+  },
+  "still": {
+    "pos": "adv./adj.",
+    "zh": "仍然；还；静止的"
+  },
+  "yet": {
+    "pos": "adv./conj.",
+    "zh": "还；尚（未）；然而"
+  },
+  "also": {
+    "pos": "adv.",
+    "zh": "也；同样"
+  },
+  "too": {
+    "pos": "adv.",
+    "zh": "也；太"
+  },
+  "very": {
+    "pos": "adv.",
+    "zh": "非常；很"
+  },
+  "quite": {
+    "pos": "adv.",
+    "zh": "相当；很"
+  },
+  "often": {
+    "pos": "adv.",
+    "zh": "经常；常常"
+  },
+  "usually": {
+    "pos": "adv.",
+    "zh": "通常；一般"
+  },
+  "sometimes": {
+    "pos": "adv.",
+    "zh": "有时；偶尔"
+  },
+  "never": {
+    "pos": "adv.",
+    "zh": "从不；绝不"
+  },
+  "only": {
+    "pos": "adv./adj.",
+    "zh": "仅仅；只有；唯一的"
+  },
+  "quickly": {
+    "pos": "adv.",
+    "zh": "快速地"
+  },
+  "differently": {
+    "pos": "adv.",
+    "zh": "不同地"
+  },
+  "lastly": {
+    "pos": "adv.",
+    "zh": "最后；终于"
+  },
+  "everywhere": {
+    "pos": "adv.",
+    "zh": "到处；处处"
+  },
+  "anymore": {
+    "pos": "adv.",
+    "zh": "（不）再也"
+  },
+  "one": {
+    "pos": "num.",
+    "zh": "一；一个"
+  },
+  "two": {
+    "pos": "num.",
+    "zh": "二；两个"
+  },
+  "three": {
+    "pos": "num.",
+    "zh": "三；三个"
+  },
+  "four": {
+    "pos": "num.",
+    "zh": "四；四个"
+  },
+  "five": {
+    "pos": "num.",
+    "zh": "五；五个"
+  },
+  "six": {
+    "pos": "num.",
+    "zh": "六；六个"
+  },
+  "eight": {
+    "pos": "num.",
+    "zh": "八；八个"
+  },
+  "first": {
+    "pos": "num./adv.",
+    "zh": "第一；首先"
+  },
+  "third": {
+    "pos": "num./adj.",
+    "zh": "第三；三分之一"
+  },
+  "seem": {
+    "pos": "v.",
+    "zh": "似乎；好像"
+  },
+  "test": {
+    "pos": "v./n.",
+    "zh": "测试；测验"
+  },
+  "tested": {
+    "pos": "v.",
+    "zh": "测试；检验（test 的过去式）"
+  },
+  "put": {
+    "pos": "v.",
+    "zh": "放；放置"
+  },
+  "find": {
+    "pos": "v.",
+    "zh": "找到；发现"
+  },
+  "found": {
+    "pos": "v.",
+    "zh": "找到；发现（find 的过去式）"
+  },
+  "drink": {
+    "pos": "v./n.",
+    "zh": "喝；饮；饮料"
+  },
+  "drinks": {
+    "pos": "n./v.",
+    "zh": "饮料；喝"
+  },
+  "learn": {
+    "pos": "v.",
+    "zh": "学习；得知"
+  },
+  "learned": {
+    "pos": "v.",
+    "zh": "学习；得知（learn 的过去式）"
+  },
+  "show": {
+    "pos": "v./n.",
+    "zh": "展示；显示；表演"
+  },
+  "showed": {
+    "pos": "v.",
+    "zh": "展示；显示（show 的过去式）"
+  },
+  "shows": {
+    "pos": "v./n.",
+    "zh": "展示；显示"
+  },
+  "fly": {
+    "pos": "v./n.",
+    "zh": "飞；飞往；苍蝇"
+  },
+  "flew": {
+    "pos": "v.",
+    "zh": "飞；飞向（fly 的过去式）"
+  },
+  "want": {
+    "pos": "v.",
+    "zh": "想要；需要"
+  },
+  "wanted": {
+    "pos": "v.",
+    "zh": "想要（want 的过去式）"
+  },
+  "try": {
+    "pos": "v./n.",
+    "zh": "尝试；努力"
+  },
+  "check": {
+    "pos": "v./n.",
+    "zh": "检查；查看"
+  },
+  "checked": {
+    "pos": "v.",
+    "zh": "检查；查看（check 的过去式）"
+  },
+  "see": {
+    "pos": "v.",
+    "zh": "看见；明白；查看"
+  },
+  "saw": {
+    "pos": "v.",
+    "zh": "看见（see 的过去式）"
+  },
+  "use": {
+    "pos": "v./n.",
+    "zh": "使用；用途"
+  },
+  "used": {
+    "pos": "v./adj.",
+    "zh": "使用（use 的过去式）；用过的"
+  },
+  "uses": {
+    "pos": "v./n.",
+    "zh": "使用；用途"
+  },
+  "start": {
+    "pos": "v./n.",
+    "zh": "开始；出发"
+  },
+  "started": {
+    "pos": "v.",
+    "zh": "开始（start 的过去式）"
+  },
+  "add": {
+    "pos": "v.",
+    "zh": "添加；增加"
+  },
+  "added": {
+    "pos": "v.",
+    "zh": "添加；加入（add 的过去式）"
+  },
+  "fry": {
+    "pos": "v.",
+    "zh": "油炸；炒"
+  },
+  "fried": {
+    "pos": "adj./v.",
+    "zh": "油炸的；炒的"
+  },
+  "make": {
+    "pos": "v.",
+    "zh": "做；制作；使"
+  },
+  "making": {
+    "pos": "v.",
+    "zh": "制作；使（make 的现在分词）"
+  },
+  "makes": {
+    "pos": "v.",
+    "zh": "制作；使"
+  },
+  "made": {
+    "pos": "v.",
+    "zh": "制作；使（make 的过去式）"
+  },
+  "take": {
+    "pos": "v.",
+    "zh": "拿；带；花费；采取"
+  },
+  "took": {
+    "pos": "v.",
+    "zh": "拿；带；花时间（take 的过去式）"
+  },
+  "go": {
+    "pos": "v.",
+    "zh": "去；变得（如 go bad 变质）"
+  },
+  "going": {
+    "pos": "v.",
+    "zh": "去；将要（be going to）"
+  },
+  "went": {
+    "pos": "v.",
+    "zh": "去（go 的过去式）"
+  },
+  "dry": {
+    "pos": "v./adj.",
+    "zh": "（使）变干；晒干；干燥的"
+  },
+  "dried": {
+    "pos": "adj./v.",
+    "zh": "晒干的；干燥的"
+  },
+  "draw": {
+    "pos": "v.",
+    "zh": "画；绘制"
+  },
+  "drawing": {
+    "pos": "v./n.",
+    "zh": "画；绘画；图画"
+  },
+  "drew": {
+    "pos": "v.",
+    "zh": "画（draw 的过去式）"
+  },
+  "think": {
+    "pos": "v.",
+    "zh": "想；思考；认为"
+  },
+  "thought": {
+    "pos": "v./n.",
+    "zh": "想；认为（think 的过去式）；想法"
+  },
+  "say": {
+    "pos": "v.",
+    "zh": "说；讲"
+  },
+  "said": {
+    "pos": "v.",
+    "zh": "说（say 的过去式）"
+  },
+  "look": {
+    "pos": "v./n.",
+    "zh": "看；看起来"
+  },
+  "looked": {
+    "pos": "v.",
+    "zh": "看；看起来（look 的过去式）"
+  },
+  "looks": {
+    "pos": "v./n.",
+    "zh": "看；看起来"
+  },
+  "looking": {
+    "pos": "v.",
+    "zh": "看；寻找（look 的现在分词）"
+  },
+  "help": {
+    "pos": "v./n.",
+    "zh": "帮助；帮忙"
+  },
+  "helps": {
+    "pos": "v.",
+    "zh": "帮助"
+  },
+  "helped": {
+    "pos": "v.",
+    "zh": "帮助（help 的过去式）"
+  },
+  "choose": {
+    "pos": "v.",
+    "zh": "选择；挑选"
+  },
+  "chose": {
+    "pos": "v.",
+    "zh": "选择；挑选（choose 的过去式）"
+  },
+  "fill": {
+    "pos": "v.",
+    "zh": "填满；填充"
+  },
+  "give": {
+    "pos": "v.",
+    "zh": "给；给予"
+  },
+  "gave": {
+    "pos": "v.",
+    "zh": "给（give 的过去式）"
+  },
+  "feel": {
+    "pos": "v.",
+    "zh": "感觉；感到；摸起来"
+  },
+  "felt": {
+    "pos": "v.",
+    "zh": "感觉；感到（feel 的过去式）"
+  },
+  "paint": {
+    "pos": "v./n.",
+    "zh": "绘画；涂色；颜料"
+  },
+  "painted": {
+    "pos": "v.",
+    "zh": "画；描绘（paint 的过去式）"
+  },
+  "wear": {
+    "pos": "v.",
+    "zh": "穿；戴"
+  },
+  "wears": {
+    "pos": "v.",
+    "zh": "穿着；戴着"
+  },
+  "pull": {
+    "pos": "v.",
+    "zh": "拉；扯；拨开"
+  },
+  "pulls": {
+    "pos": "v.",
+    "zh": "拉；拨开"
+  },
+  "share": {
+    "pos": "v./n.",
+    "zh": "分享；共同拥有"
+  },
+  "sharing": {
+    "pos": "v.",
+    "zh": "分享（share 的现在分词）"
+  },
+  "hold": {
+    "pos": "v.",
+    "zh": "拿；握；保持"
+  },
+  "holds": {
+    "pos": "v.",
+    "zh": "拿着；握着"
+  },
+  "read": {
+    "pos": "v.",
+    "zh": "读；阅读（过去式同形）"
+  },
+  "reading": {
+    "pos": "v./n.",
+    "zh": "阅读；读书"
+  },
+  "play": {
+    "pos": "v./n.",
+    "zh": "玩；参加游戏；戏剧"
+  },
+  "playing": {
+    "pos": "v.",
+    "zh": "玩；玩耍（play 的现在分词）"
+  },
+  "roll": {
+    "pos": "v.",
+    "zh": "滚动；掷（骰子）"
+  },
+  "rolling": {
+    "pos": "v.",
+    "zh": "掷；滚动（roll 的现在分词）"
+  },
+  "move": {
+    "pos": "v.",
+    "zh": "移动；搬动"
+  },
+  "moving": {
+    "pos": "v.",
+    "zh": "移动（move 的现在分词）"
+  },
+  "teach": {
+    "pos": "v.",
+    "zh": "教；教授"
+  },
+  "teaches": {
+    "pos": "v.",
+    "zh": "教；教授"
+  },
+  "stand": {
+    "pos": "v./n.",
+    "zh": "站立；代表；承受"
+  },
+  "stands": {
+    "pos": "v.",
+    "zh": "站立；代表（stand for）"
+  },
+  "mean": {
+    "pos": "v./adj.",
+    "zh": "意思是；意味着"
+  },
+  "means": {
+    "pos": "v./n.",
+    "zh": "意思是；方式"
+  },
+  "hit": {
+    "pos": "v./n.",
+    "zh": "击中；流行一时；轰动"
+  },
+  "become": {
+    "pos": "v.",
+    "zh": "成为；变成"
+  },
+  "became": {
+    "pos": "v.",
+    "zh": "成为；变成（become 的过去式）"
+  },
+  "ask": {
+    "pos": "v.",
+    "zh": "问；请求"
+  },
+  "asked": {
+    "pos": "v.",
+    "zh": "请求；询问（ask 的过去式）"
+  },
+  "fall": {
+    "pos": "v./n.",
+    "zh": "落下；跌倒；秋天"
+  },
+  "fell": {
+    "pos": "v.",
+    "zh": "倒下；落下（fall 的过去式）"
+  },
+  "kill": {
+    "pos": "v.",
+    "zh": "杀死；弄死"
+  },
+  "killed": {
+    "pos": "v.",
+    "zh": "杀死（kill 的过去式）"
+  },
+  "come": {
+    "pos": "v.",
+    "zh": "来；来到"
+  },
+  "comes": {
+    "pos": "v.",
+    "zh": "来；来自"
+  },
+  "came": {
+    "pos": "v.",
+    "zh": "来；来到（come 的过去式）"
+  },
+  "bring": {
+    "pos": "v.",
+    "zh": "带来；带回"
+  },
+  "brought": {
+    "pos": "v.",
+    "zh": "带来；带回（bring 的过去式）"
+  },
+  "stay": {
+    "pos": "v.",
+    "zh": "保持；停留；待在"
+  },
+  "keep": {
+    "pos": "v.",
+    "zh": "保持；留住；不断"
+  },
+  "keeps": {
+    "pos": "v.",
+    "zh": "保持；使继续"
+  },
+  "work": {
+    "pos": "v./n.",
+    "zh": "工作；运转；作品"
+  },
+  "working": {
+    "pos": "v.",
+    "zh": "工作；运转（work 的现在分词）"
+  },
+  "last": {
+    "pos": "v./adj.",
+    "zh": "持续；上一个的；最后的"
+  },
+  "lasts": {
+    "pos": "v.",
+    "zh": "持续；维持"
+  },
+  "build": {
+    "pos": "v.",
+    "zh": "建造；增强；建立"
+  },
+  "know": {
+    "pos": "v.",
+    "zh": "知道；认识；了解"
+  },
+  "knew": {
+    "pos": "v.",
+    "zh": "知道（know 的过去式）"
+  },
+  "warm": {
+    "pos": "v./adj.",
+    "zh": "热身；变暖；温暖的"
+  },
+  "warmed": {
+    "pos": "v.",
+    "zh": "热身；使变暖（warm up）"
+  },
+  "jump": {
+    "pos": "v./n.",
+    "zh": "跳；跳跃"
+  },
+  "jumping": {
+    "pos": "v./n.",
+    "zh": "跳；跳跃"
+  },
+  "jumps": {
+    "pos": "n./v.",
+    "zh": "跳跃；跳的次数"
+  },
+  "sit": {
+    "pos": "v.",
+    "zh": "坐；坐落"
+  },
+  "sits": {
+    "pos": "v.",
+    "zh": "坐；位于"
+  },
+  "sat": {
+    "pos": "v.",
+    "zh": "坐；坐下（sit 的过去式）"
+  },
+  "believe": {
+    "pos": "v.",
+    "zh": "相信；认为"
+  },
+  "walk": {
+    "pos": "v./n.",
+    "zh": "走；步行；散步"
+  },
+  "walked": {
+    "pos": "v.",
+    "zh": "走；行走（walk 的过去式）"
+  },
+  "walking": {
+    "pos": "v./adj.",
+    "zh": "行走；步行的"
+  },
+  "happen": {
+    "pos": "v.",
+    "zh": "发生；出现"
+  },
+  "call": {
+    "pos": "v./n.",
+    "zh": "叫；称呼；打电话；电话"
+  },
+  "called": {
+    "pos": "v.",
+    "zh": "被称为；叫做；打电话（call 的过去式）"
+  },
+  "calling": {
+    "pos": "v.",
+    "zh": "打电话；呼叫（call 的现在分词）"
+  },
+  "change": {
+    "pos": "v./n.",
+    "zh": "改变；变化"
+  },
+  "changed": {
+    "pos": "v.",
+    "zh": "改变；变化（change 的过去式）"
+  },
+  "changes": {
+    "pos": "n./v.",
+    "zh": "变化；改变"
+  },
+  "leave": {
+    "pos": "v.",
+    "zh": "离开；留下；保留"
+  },
+  "leaving": {
+    "pos": "v.",
+    "zh": "离开；留下（leave 的现在分词）"
+  },
+  "left": {
+    "pos": "v./adj.",
+    "zh": "离开；留下（leave 的过去式）；左边的"
+  },
+  "live": {
+    "pos": "v.",
+    "zh": "居住；生活；存活"
+  },
+  "living": {
+    "pos": "adj./v.",
+    "zh": "活着的；有生命的；居住"
+  },
+  "tell": {
+    "pos": "v.",
+    "zh": "告诉；讲述；分辨"
+  },
+  "told": {
+    "pos": "v.",
+    "zh": "告诉；吩咐（tell 的过去式）"
+  },
+  "eat": {
+    "pos": "v.",
+    "zh": "吃；进食"
+  },
+  "eating": {
+    "pos": "v.",
+    "zh": "吃（eat 的现在分词）"
+  },
+  "stop": {
+    "pos": "v./n.",
+    "zh": "停止；停下"
+  },
+  "stopped": {
+    "pos": "v.",
+    "zh": "停止（stop 的过去式）"
+  },
+  "watch": {
+    "pos": "v./n.",
+    "zh": "看；观察；手表"
+  },
+  "lose": {
+    "pos": "v.",
+    "zh": "失去；丢失；输掉"
+  },
+  "join": {
+    "pos": "v.",
+    "zh": "加入；参加"
+  },
+  "joined": {
+    "pos": "v.",
+    "zh": "加入（join 的过去式）"
+  },
+  "enjoy": {
+    "pos": "v.",
+    "zh": "享受；喜欢"
+  },
+  "talk": {
+    "pos": "v.",
+    "zh": "谈话；交谈"
+  },
+  "talking": {
+    "pos": "v.",
+    "zh": "谈话；聊天（talk 的现在分词）"
+  },
+  "get": {
+    "pos": "v.",
+    "zh": "得到；获得；变得"
+  },
+  "got": {
+    "pos": "v.",
+    "zh": "得到；拿到（get 的过去式）"
+  },
+  "win": {
+    "pos": "v.",
+    "zh": "赢；获胜"
+  },
+  "wins": {
+    "pos": "v./n.",
+    "zh": "获胜；胜利"
+  },
+  "catch": {
+    "pos": "v.",
+    "zh": "捉住；抓住；赶上"
+  },
+  "caught": {
+    "pos": "v.",
+    "zh": "抓住；吸引住（catch 的过去式）"
+  },
+  "write": {
+    "pos": "v.",
+    "zh": "写；写信；写作"
+  },
+  "writing": {
+    "pos": "v./n.",
+    "zh": "写；写信；写作"
+  },
+  "liked": {
+    "pos": "v.",
+    "zh": "喜欢（like 的过去式）"
+  },
+  "let": {
+    "pos": "v.",
+    "zh": "让；允许"
+  },
+  "mix": {
+    "pos": "v./n.",
+    "zh": "混合；搅拌"
+  },
+  "mixed": {
+    "pos": "v./adj.",
+    "zh": "混合（mix 的过去式）；混合的"
+  },
+  "turn": {
+    "pos": "v./n.",
+    "zh": "变成；转动；轮流"
+  },
+  "turns": {
+    "pos": "v.",
+    "zh": "变成；转动"
+  },
+  "cause": {
+    "pos": "v./n.",
+    "zh": "引起；造成；原因"
+  },
+  "causes": {
+    "pos": "v./n.",
+    "zh": "引起；原因"
+  },
+  "taste": {
+    "pos": "v./n.",
+    "zh": "尝起来；味道"
+  },
+  "tastes": {
+    "pos": "v./n.",
+    "zh": "尝起来；味道"
+  },
+  "cry": {
+    "pos": "v./n.",
+    "zh": "哭；大喊；叫声"
+  },
+  "cried": {
+    "pos": "v.",
+    "zh": "哭；大声喊道（cry 的过去式）"
+  },
+  "need": {
+    "pos": "v./n.",
+    "zh": "需要；必须"
+  },
+  "return": {
+    "pos": "v./n.",
+    "zh": "返回；归还"
+  },
+  "returned": {
+    "pos": "v.",
+    "zh": "回到；返回（return 的过去式）"
+  },
+  "push": {
+    "pos": "v.",
+    "zh": "推；推动"
+  },
+  "pushed": {
+    "pos": "v.",
+    "zh": "推；推动（push 的过去式）"
+  },
+  "cover": {
+    "pos": "v./n.",
+    "zh": "覆盖；盖子；封面"
+  },
+  "covered": {
+    "pos": "v./adj.",
+    "zh": "覆盖；布满（cover 的过去式）"
+  },
+  "long": {
+    "pos": "adj./adv.",
+    "zh": "长的；长久地"
+  },
+  "white": {
+    "pos": "adj./n.",
+    "zh": "白色的；白色"
+  },
+  "different": {
+    "pos": "adj.",
+    "zh": "不同的；不一样的"
+  },
+  "small": {
+    "pos": "adj.",
+    "zh": "小的；微小的"
+  },
+  "smaller": {
+    "pos": "adj.",
+    "zh": "更小的"
+  },
+  "smallest": {
+    "pos": "adj.",
+    "zh": "最小的"
+  },
+  "next": {
+    "pos": "adj./adv.",
+    "zh": "下一个的；接下来"
+  },
+  "better": {
+    "pos": "adj./adv.",
+    "zh": "更好的；更好地（good 的比较级）"
+  },
+  "large": {
+    "pos": "adj.",
+    "zh": "大的；巨大的"
+  },
+  "larger": {
+    "pos": "adj.",
+    "zh": "更大的"
+  },
+  "zero-waste": {
+    "pos": "adj.",
+    "zh": "零浪费的"
+  },
+  "big": {
+    "pos": "adj.",
+    "zh": "大的"
+  },
+  "able": {
+    "pos": "adj.",
+    "zh": "能够的；有能力的"
+  },
+  "bad": {
+    "pos": "adj.",
+    "zh": "坏的；变质的（go bad 变质）"
+  },
+  "clean": {
+    "pos": "adj./v.",
+    "zh": "干净的；清洁的；打扫"
+  },
+  "short": {
+    "pos": "adj.",
+    "zh": "短的；矮的"
+  },
+  "new": {
+    "pos": "adj.",
+    "zh": "新的"
+  },
+  "easy": {
+    "pos": "adj.",
+    "zh": "容易的；简单的"
+  },
+  "great": {
+    "pos": "adj.",
+    "zh": "很棒的；伟大的"
+  },
+  "dark": {
+    "pos": "adj.",
+    "zh": "深色的；黑暗的"
+  },
+  "young": {
+    "pos": "adj.",
+    "zh": "年轻的；年幼的"
+  },
+  "younger": {
+    "pos": "adj.",
+    "zh": "更年轻的；年幼的"
+  },
+  "wide-open": {
+    "pos": "adj.",
+    "zh": "睁得大大的；完全敞开的"
+  },
+  "high": {
+    "pos": "adj./adv.",
+    "zh": "高的；高等的（high school 高中）"
+  },
+  "higher": {
+    "pos": "adj.",
+    "zh": "更高的"
+  },
+  "lower": {
+    "pos": "adj.",
+    "zh": "更低的"
+  },
+  "good": {
+    "pos": "adj.",
+    "zh": "好的；善良的；有益的"
+  },
+  "best": {
+    "pos": "adj./adv.",
+    "zh": "最好的；最好（good 的最高级）"
+  },
+  "dead": {
+    "pos": "adj./n.",
+    "zh": "死的；死者"
+  },
+  "strong": {
+    "pos": "adj.",
+    "zh": "强壮的；强烈的"
+  },
+  "stronger": {
+    "pos": "adj.",
+    "zh": "更强壮的；更强的"
+  },
+  "strongest": {
+    "pos": "adj.",
+    "zh": "最强壮的；最强的"
+  },
+  "quick": {
+    "pos": "adj.",
+    "zh": "快的；迅速的"
+  },
+  "close": {
+    "pos": "adj./v.",
+    "zh": "近的；密切的；关上"
+  },
+  "closer": {
+    "pos": "adj./adv.",
+    "zh": "更近的；更近地"
+  },
+  "around": {
+    "pos": "adv./prep.",
+    "zh": "大约；在周围；四处"
+  },
+  "outside": {
+    "pos": "adv./prep./n.",
+    "zh": "在外面；外部的"
+  },
+  "soft": {
+    "pos": "adj.",
+    "zh": "软的；柔软的"
+  },
+  "softer": {
+    "pos": "adj.",
+    "zh": "更软的"
+  },
+  "clear": {
+    "pos": "adj./v.",
+    "zh": "透明的；清楚的；清除"
+  },
+  "alone": {
+    "pos": "adj./adv.",
+    "zh": "独自的；孤单的"
+  },
+  "online": {
+    "pos": "adj./adv.",
+    "zh": "线上的；在线的；在网上"
+  },
+  "sad": {
+    "pos": "adj.",
+    "zh": "伤心的；难过的"
+  },
+  "possible": {
+    "pos": "adj.",
+    "zh": "可能的（as soon as possible 尽快）"
+  },
+  "red": {
+    "pos": "adj./n.",
+    "zh": "红色的；红色"
+  },
+  "central": {
+    "pos": "adj.",
+    "zh": "中心的；中部的"
+  },
+  "south": {
+    "pos": "n./adj.",
+    "zh": "南方；南部的"
+  },
+  "happy": {
+    "pos": "adj.",
+    "zh": "高兴的；快乐的"
+  },
+  "safe": {
+    "pos": "adj.",
+    "zh": "安全的"
+  },
+  "hard": {
+    "pos": "adj./adv.",
+    "zh": "困难的；艰难的；努力地"
+  },
+  "right": {
+    "pos": "adj./adv./n.",
+    "zh": "对的；右边的；恰好"
+  },
+  "icy": {
+    "pos": "adj.",
+    "zh": "冰冷的；结冰的"
+  },
+  "blue": {
+    "pos": "adj./n.",
+    "zh": "蓝色的；蓝色"
+  },
+  "green": {
+    "pos": "adj./n.",
+    "zh": "绿色的；绿色"
+  },
+  "mexican": {
+    "pos": "adj./n.",
+    "zh": "墨西哥的；墨西哥人"
+  },
+  "based": {
+    "pos": "v./adj.",
+    "zh": "以……为基础（based on）"
+  },
+  "welcome": {
+    "pos": "adj./v./n.",
+    "zh": "受欢迎的；欢迎"
+  },
+  "unit": {
+    "pos": "n.",
+    "zh": "单元；课"
+  },
+  "vs": {
+    "pos": "prep.",
+    "zh": "对；对比（versus 的缩写）"
+  },
+  "time": {
+    "pos": "n.",
+    "zh": "时间；次数"
+  },
+  "team": {
+    "pos": "n.",
+    "zh": "团队；小组"
+  },
+  "bee": {
+    "pos": "n.",
+    "zh": "蜜蜂"
+  },
+  "bees": {
+    "pos": "n.",
+    "zh": "蜜蜂（复数）"
+  },
+  "card": {
+    "pos": "n.",
+    "zh": "卡片"
+  },
+  "cards": {
+    "pos": "n.",
+    "zh": "卡片（复数）"
+  },
+  "wall": {
+    "pos": "n.",
+    "zh": "墙；墙壁"
+  },
+  "water": {
+    "pos": "n./v.",
+    "zh": "水；浇水"
+  },
+  "pair": {
+    "pos": "n.",
+    "zh": "一对；一双"
+  },
+  "dot": {
+    "pos": "n.",
+    "zh": "点；小圆点"
+  },
+  "job": {
+    "pos": "n.",
+    "zh": "工作；任务；表现（do a good job 做得好）"
+  },
+  "dad": {
+    "pos": "n.",
+    "zh": "爸爸"
+  },
+  "food": {
+    "pos": "n.",
+    "zh": "食物；食品"
+  },
+  "cooking": {
+    "pos": "n./v.",
+    "zh": "烹饪；做饭"
+  },
+  "part": {
+    "pos": "n.",
+    "zh": "部分；零件"
+  },
+  "rice": {
+    "pos": "n.",
+    "zh": "米饭；大米"
+  },
+  "bag": {
+    "pos": "n.",
+    "zh": "袋子；包"
+  },
+  "pot": {
+    "pos": "n.",
+    "zh": "锅；壶"
+  },
+  "leaf": {
+    "pos": "n.",
+    "zh": "叶子；叶片"
+  },
+  "leaves": {
+    "pos": "n.",
+    "zh": "叶子（leaf 的复数）；离开（leave 的三单）"
+  },
+  "tea": {
+    "pos": "n.",
+    "zh": "茶；茶叶"
+  },
+  "art": {
+    "pos": "n.",
+    "zh": "艺术；美术"
+  },
+  "teacher": {
+    "pos": "n.",
+    "zh": "老师；教师"
+  },
+  "student": {
+    "pos": "n.",
+    "zh": "学生"
+  },
+  "students": {
+    "pos": "n.",
+    "zh": "学生（复数）"
+  },
+  "head": {
+    "pos": "n.",
+    "zh": "头；头部"
+  },
+  "neck": {
+    "pos": "n.",
+    "zh": "脖子；颈部"
+  },
+  "hair": {
+    "pos": "n.",
+    "zh": "头发；毛发"
+  },
+  "face": {
+    "pos": "n./v.",
+    "zh": "脸；面孔；面对"
+  },
+  "faces": {
+    "pos": "n.",
+    "zh": "脸；面孔（复数）"
+  },
+  "ear": {
+    "pos": "n.",
+    "zh": "耳朵"
+  },
+  "ears": {
+    "pos": "n.",
+    "zh": "耳朵（复数）"
+  },
+  "thing": {
+    "pos": "n.",
+    "zh": "东西；事情"
+  },
+  "things": {
+    "pos": "n.",
+    "zh": "事情；物品（复数）"
+  },
+  "movie": {
+    "pos": "n.",
+    "zh": "电影"
+  },
+  "color": {
+    "pos": "n./v.",
+    "zh": "颜色；上色"
+  },
+  "colors": {
+    "pos": "n.",
+    "zh": "颜色；色彩（复数）"
+  },
+  "coloring": {
+    "pos": "n.",
+    "zh": "色素；染色剂；涂色"
+  },
+  "lot": {
+    "pos": "n./adv.",
+    "zh": "很多；大量（a lot 非常、很多）"
+  },
+  "hat": {
+    "pos": "n.",
+    "zh": "帽子"
+  },
+  "life": {
+    "pos": "n.",
+    "zh": "生命；一生；生活"
+  },
+  "eye": {
+    "pos": "n.",
+    "zh": "眼睛"
+  },
+  "eyes": {
+    "pos": "n.",
+    "zh": "眼睛（复数）"
+  },
+  "woman": {
+    "pos": "n.",
+    "zh": "女人；成年女子"
+  },
+  "women": {
+    "pos": "n.",
+    "zh": "女人们（woman 的复数）"
+  },
+  "book": {
+    "pos": "n.",
+    "zh": "书；书籍"
+  },
+  "hand": {
+    "pos": "n.",
+    "zh": "手"
+  },
+  "way": {
+    "pos": "n.",
+    "zh": "方法；方式；道路"
+  },
+  "ways": {
+    "pos": "n.",
+    "zh": "方式；方法（复数）"
+  },
+  "snake": {
+    "pos": "n.",
+    "zh": "蛇"
+  },
+  "snakes": {
+    "pos": "n.",
+    "zh": "蛇（复数）"
+  },
+  "game": {
+    "pos": "n.",
+    "zh": "游戏；比赛"
+  },
+  "games": {
+    "pos": "n.",
+    "zh": "游戏；比赛（复数）"
+  },
+  "finish": {
+    "pos": "n./v.",
+    "zh": "终点；结束；完成"
+  },
+  "line": {
+    "pos": "n.",
+    "zh": "线；终点线；行列"
+  },
+  "piece": {
+    "pos": "n.",
+    "zh": "块；片；棋子"
+  },
+  "pieces": {
+    "pos": "n.",
+    "zh": "棋子；碎片（复数）"
+  },
+  "bottom": {
+    "pos": "n.",
+    "zh": "底部；最下面"
+  },
+  "child": {
+    "pos": "n.",
+    "zh": "孩子；儿童"
+  },
+  "children": {
+    "pos": "n.",
+    "zh": "孩子们（child 的复数）"
+  },
+  "ones": {
+    "pos": "pron.",
+    "zh": "那些；……的人/物（one 的复数）"
+  },
+  "person": {
+    "pos": "n.",
+    "zh": "人；个人"
+  },
+  "maker": {
+    "pos": "n.",
+    "zh": "制造者；制作商"
+  },
+  "god": {
+    "pos": "n.",
+    "zh": "神；神明"
+  },
+  "gods": {
+    "pos": "n.",
+    "zh": "众神（复数）"
+  },
+  "son": {
+    "pos": "n.",
+    "zh": "儿子"
+  },
+  "day": {
+    "pos": "n.",
+    "zh": "天；日子；白天"
+  },
+  "king": {
+    "pos": "n.",
+    "zh": "国王"
+  },
+  "jar": {
+    "pos": "n.",
+    "zh": "罐子；广口瓶"
+  },
+  "body": {
+    "pos": "n.",
+    "zh": "身体；躯体"
+  },
+  "bodies": {
+    "pos": "n.",
+    "zh": "身体；躯体（复数）"
+  },
+  "mouth": {
+    "pos": "n.",
+    "zh": "嘴；嘴巴"
+  },
+  "mouths": {
+    "pos": "n.",
+    "zh": "嘴巴（复数）"
+  },
+  "friend": {
+    "pos": "n.",
+    "zh": "朋友"
+  },
+  "friends": {
+    "pos": "n.",
+    "zh": "朋友们（复数）"
+  },
+  "people": {
+    "pos": "n.",
+    "zh": "人们；人民"
+  },
+  "star": {
+    "pos": "n./v.",
+    "zh": "星星；星形；主演"
+  },
+  "stars": {
+    "pos": "n.",
+    "zh": "星星（复数）"
+  },
+  "story": {
+    "pos": "n.",
+    "zh": "故事"
+  },
+  "stories": {
+    "pos": "n.",
+    "zh": "故事（story 的复数）"
+  },
+  "kind": {
+    "pos": "n./adj.",
+    "zh": "种类；友善的"
+  },
+  "kinds": {
+    "pos": "n.",
+    "zh": "种类（复数）"
+  },
+  "word": {
+    "pos": "n.",
+    "zh": "单词；话语"
+  },
+  "type": {
+    "pos": "n.",
+    "zh": "类型；种类"
+  },
+  "middle": {
+    "pos": "n./adj.",
+    "zh": "中间；中间的（middle school 初中）"
+  },
+  "school": {
+    "pos": "n.",
+    "zh": "学校"
+  },
+  "week": {
+    "pos": "n.",
+    "zh": "星期；周"
+  },
+  "weeks": {
+    "pos": "n.",
+    "zh": "星期；周（复数）"
+  },
+  "gym": {
+    "pos": "n.",
+    "zh": "体育馆；健身房；体育课"
+  },
+  "class": {
+    "pos": "n.",
+    "zh": "课；班级"
+  },
+  "rope": {
+    "pos": "n.",
+    "zh": "绳子；跳绳"
+  },
+  "leg": {
+    "pos": "n.",
+    "zh": "腿"
+  },
+  "legs": {
+    "pos": "n.",
+    "zh": "腿（复数）"
+  },
+  "pad": {
+    "pos": "n.",
+    "zh": "护垫；垫子；拳击手靶"
+  },
+  "pads": {
+    "pos": "n.",
+    "zh": "手靶；护垫（复数）"
+  },
+  "end": {
+    "pos": "n./v.",
+    "zh": "结束；末尾"
+  },
+  "smile": {
+    "pos": "n./v.",
+    "zh": "微笑；笑容"
+  },
+  "smiles": {
+    "pos": "n.",
+    "zh": "笑容；微笑（复数）"
+  },
+  "fish": {
+    "pos": "n.",
+    "zh": "鱼（单复数同形）"
+  },
+  "year": {
+    "pos": "n.",
+    "zh": "年；岁"
+  },
+  "years": {
+    "pos": "n.",
+    "zh": "年；岁月（复数）"
+  },
+  "air": {
+    "pos": "n.",
+    "zh": "空气；天空"
+  },
+  "group": {
+    "pos": "n.",
+    "zh": "组；群；群体"
+  },
+  "groups": {
+    "pos": "n.",
+    "zh": "小组；群体（复数）"
+  },
+  "month": {
+    "pos": "n.",
+    "zh": "月；月份"
+  },
+  "months": {
+    "pos": "n.",
+    "zh": "个月；月份（复数）"
+  },
+  "shape": {
+    "pos": "n./v.",
+    "zh": "形状；外形"
+  },
+  "space": {
+    "pos": "n.",
+    "zh": "空间；太空"
+  },
+  "health": {
+    "pos": "n.",
+    "zh": "健康"
+  },
+  "reason": {
+    "pos": "n.",
+    "zh": "原因；理由"
+  },
+  "reasons": {
+    "pos": "n.",
+    "zh": "原因；理由（复数）"
+  },
+  "animal": {
+    "pos": "n.",
+    "zh": "动物"
+  },
+  "animals": {
+    "pos": "n.",
+    "zh": "动物（复数）"
+  },
+  "side": {
+    "pos": "n.",
+    "zh": "边；侧；一面"
+  },
+  "sport": {
+    "pos": "n.",
+    "zh": "体育运动"
+  },
+  "sports": {
+    "pos": "n.",
+    "zh": "体育运动（复数）"
+  },
+  "fan": {
+    "pos": "n.",
+    "zh": "粉丝；爱好者；风扇"
+  },
+  "fans": {
+    "pos": "n.",
+    "zh": "粉丝；球迷（复数）"
+  },
+  "club": {
+    "pos": "n.",
+    "zh": "俱乐部；社团"
+  },
+  "page": {
+    "pos": "n.",
+    "zh": "页；页面"
+  },
+  "question": {
+    "pos": "n.",
+    "zh": "问题"
+  },
+  "questions": {
+    "pos": "n.",
+    "zh": "问题（复数）"
+  },
+  "site": {
+    "pos": "n.",
+    "zh": "网站；地点"
+  },
+  "farmer": {
+    "pos": "n.",
+    "zh": "农民；农场主"
+  },
+  "farmers": {
+    "pos": "n.",
+    "zh": "农民（复数）"
+  },
+  "sun": {
+    "pos": "n.",
+    "zh": "太阳；阳光"
+  },
+  "skin": {
+    "pos": "n.",
+    "zh": "皮肤；外皮"
+  },
+  "choice": {
+    "pos": "n.",
+    "zh": "选择"
+  },
+  "milk": {
+    "pos": "n.",
+    "zh": "牛奶"
+  },
+  "world": {
+    "pos": "n.",
+    "zh": "世界"
+  },
+  "ball": {
+    "pos": "n.",
+    "zh": "球；球状物"
+  },
+  "balls": {
+    "pos": "n.",
+    "zh": "球；丸子（复数）"
+  },
+  "egg": {
+    "pos": "n.",
+    "zh": "蛋；卵"
+  },
+  "eggs": {
+    "pos": "n.",
+    "zh": "蛋；虫卵（复数）"
+  },
+  "country": {
+    "pos": "n.",
+    "zh": "国家；乡村"
+  },
+  "meaning": {
+    "pos": "n.",
+    "zh": "意思；含义"
+  },
+  "cross": {
+    "pos": "n./v.",
+    "zh": "十字；交叉；穿过"
+  },
+  "crosses": {
+    "pos": "n.",
+    "zh": "十字记号（cross 的复数）"
+  },
+  "center": {
+    "pos": "n.",
+    "zh": "中心；中央"
+  },
+  "image": {
+    "pos": "n.",
+    "zh": "图像；图案；形象"
+  },
+  "house": {
+    "pos": "n.",
+    "zh": "房子；白宫（White House）"
+  },
+  "parents": {
+    "pos": "n.",
+    "zh": "父母；家长"
+  },
+  "snowball": {
+    "pos": "n.",
+    "zh": "雪球；（故事中小猫名）雪球"
+  },
+  "ms": {
+    "pos": "abbr.",
+    "zh": "女士（用于女子姓氏前）"
+  },
+  "mr": {
+    "pos": "abbr.",
+    "zh": "先生（用于男子姓氏前）"
+  },
+  "u": {
+    "pos": "abbr.",
+    "zh": "U（U.S. 即美国的缩写首字母）"
+  },
+  "s": {
+    "pos": "abbr.",
+    "zh": "S（U.S. 即美国；或所有格 's）"
+  },
+  "v": {
+    "pos": "num.",
+    "zh": "五世；罗马数字 5"
+  },
+  "b": {
+    "pos": "n.",
+    "zh": "B（成绩等级，如 B-）"
+  },
+  "sunday": {
+    "pos": "n.",
+    "zh": "星期日"
+  },
+  "july": {
+    "pos": "n.",
+    "zh": "七月"
+  },
+  "england": {
+    "pos": "n.",
+    "zh": "英格兰；英国"
+  },
+  "america": {
+    "pos": "n.",
+    "zh": "美国；美洲"
+  },
+  "carl": {
+    "pos": "n.",
+    "zh": "卡尔（人名）"
+  },
+  "carter": {
+    "pos": "n.",
+    "zh": "卡特（姓氏）"
+  },
+  "joy": {
+    "pos": "n.",
+    "zh": "乔伊（人名）；喜悦"
+  },
+  "rembrandt": {
+    "pos": "n.",
+    "zh": "伦勃朗（荷兰著名画家）"
+  },
+  "gustave": {
+    "pos": "n.",
+    "zh": "古斯塔夫（法国画家名）"
+  },
+  "courbet": {
+    "pos": "n.",
+    "zh": "库尔贝（法国画家姓氏）"
+  },
+  "sofonisba": {
+    "pos": "n.",
+    "zh": "索福尼斯巴（意大利女画家名）"
+  },
+  "anguissola": {
+    "pos": "n.",
+    "zh": "安圭索拉（意大利女画家姓氏）"
+  },
+  "milton": {
+    "pos": "n.",
+    "zh": "弥尔顿（游戏制造商名）"
+  },
+  "bradley": {
+    "pos": "n.",
+    "zh": "布拉德利（游戏制造商姓氏）"
+  },
+  "asclepius": {
+    "pos": "n.",
+    "zh": "阿斯克勒庇俄斯（希腊神话医药之神）"
+  },
+  "apollo": {
+    "pos": "n.",
+    "zh": "阿波罗（希腊神话太阳神）"
+  },
+  "chiron": {
+    "pos": "n.",
+    "zh": "喀戎（希腊神话半人马智者）"
+  },
+  "hades": {
+    "pos": "n.",
+    "zh": "哈迪斯（希腊神话冥王）"
+  },
+  "zeus": {
+    "pos": "n.",
+    "zh": "宙斯（希腊神话众神之王）"
+  },
+  "heather": {
+    "pos": "n.",
+    "zh": "希瑟（人名）"
+  },
+  "tom": {
+    "pos": "n.",
+    "zh": "汤姆（人名）"
+  },
+  "roberts": {
+    "pos": "n.",
+    "zh": "罗伯茨（姓氏）"
+  },
+  "ava": {
+    "pos": "n.",
+    "zh": "艾娃（人名）"
+  },
+  "harry": {
+    "pos": "n.",
+    "zh": "哈利（《哈利·波特》主角名）"
+  },
+  "potter": {
+    "pos": "n.",
+    "zh": "波特（《哈利·波特》姓氏）"
+  },
+  "leopold": {
+    "pos": "n.",
+    "zh": "利奥波德（奥地利公爵名）"
+  },
+  "bob": {
+    "pos": "n.",
+    "zh": "鲍勃（人名）"
+  },
+  "heft": {
+    "pos": "n.",
+    "zh": "赫夫特（设计美国 50 星国旗的学生姓氏）"
   }
 };

@@ -1669,11 +1669,13 @@ function openWordModal(rawWord, unitIndex = currentLessonIndex) {
     // Immediately pronounce on open!
     playWordAudio(info.word, info.mp3, false);
 
-    // Optional live English dictionary lookup for extra words not in offline dict
+    // Optional live English dictionary + Chinese translation lookup for custom Free Practice words
     if (info.needsOnlineLookup && /^[a-z]+$/i.test(info.word)) {
+        const expectedWord = info.word;
         fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(info.word)}`)
             .then(r => r.ok ? r.json() : null)
             .then(json => {
+                if (document.getElementById('modal-word-text').textContent !== expectedWord) return;
                 if (!Array.isArray(json) || !json[0]) return;
                 const entry = json[0];
                 const phonetic = entry.phonetic || (entry.phonetics || []).find(p => p.text)?.text || '';
@@ -1682,6 +1684,19 @@ function openWordModal(rawWord, unitIndex = currentLessonIndex) {
                 if (phonetic) document.getElementById('modal-word-ipa').textContent = phonetic;
                 if (meaning?.partOfSpeech) document.getElementById('modal-word-pos').textContent = meaning.partOfSpeech;
                 if (def) document.getElementById('modal-word-extra').textContent = `EN: ${def}`;
+            })
+            .catch(() => {});
+
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(info.word)}&langpair=en|zh-CN`)
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (document.getElementById('modal-word-text').textContent !== expectedWord) return;
+                const translated = (data?.responseData?.translatedText || '').trim();
+                if (translated && /[\u4e00-\u9fff]/.test(translated)) {
+                    info.zh = translated;
+                    document.getElementById('modal-word-zh').textContent = translated;
+                    if (btnWordZh) btnWordZh.style.display = 'inline-flex';
+                }
             })
             .catch(() => {});
     }
